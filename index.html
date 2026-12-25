@@ -2,102 +2,128 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ONVA GARDER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ONVA GARDER | Premium Streetwear</title>
 <style>
-body {
-  margin: 0;
-  background: #101010;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-}
-header {
-  padding: 25px;
-  border-bottom: 1px solid #b99746;
-}
-h1, h2 { color: #d4af37; }
-h1 { letter-spacing: 4px; }
-.hero { padding: 65px 15px; }
-.products {
-  padding: 40px 15px;
-  background: #171717;
-}
-.product {
-  max-width: 320px;
-  margin: auto;
-  padding: 20px;
-  background: #222;
-  border: 1px solid #b99746;
-  border-radius: 12px;
-}
-.product-image {
-  height: 220px;
-  background: linear-gradient(145deg,#333,#080808);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  color: #d4af37;
-  border-radius: 8px;
-}
-.og-logo {
-  font-size: 75px;
-  font-weight: bold;
-}
-.product h3 { color: white; }
-.product p { color: #aaa; }
-.price {
-  color: #d4af37 !important;
-  font-weight: bold;
-}
-button {
-  background: #d4af37;
-  border: none;
-  padding: 14px 25px;
-  font-weight: bold;
-  border-radius: 5px;
-  cursor: pointer;
-}
-footer {
-  padding: 25px;
-  color: #aaa;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px 15px;text-align:center;border-bottom:1px solid #b99746}
+h1,h2{color:#d4af37}
+h1{letter-spacing:5px;margin:0}
+nav{padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px;font-size:13px}
+.hero{text-align:center;padding:85px 15px;background:linear-gradient(#111,#252018,#101010)}
+.hero h2{font-size:35px;letter-spacing:2px}
+.hero p{color:#bbb}
+button{background:#d4af37;border:0;padding:13px 20px;font-weight:bold;border-radius:5px;cursor:pointer}
+.products{padding:40px 15px;text-align:center;background:#171717}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1000px;margin:30px auto}
+.product{background:#222;padding:15px;border:1px solid #b99746;border-radius:10px}
+.product-image{height:220px;background:linear-gradient(145deg,#333,#080808);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#d4af37;border-radius:7px}
+.og-logo{font-size:65px;font-weight:bold}
+.product h3{font-size:15px}
+.price{color:#d4af37;font-weight:bold}
+.cart{padding:30px;text-align:center}
+#cartItems{color:#ccc}
+footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid #333}
 </style>
 </head>
 <body>
+
 <header>
-  <h1>ONVA GARDER</h1>
-  PREMIUM STREETWEAR
+<h1>ONVA GARDER</h1>
+<p>PREMIUM STREETWEAR</p>
 </header>
-<section class="hero">
-  <h2>TARZINI ORTAYA ÇIKAR.</h2>
-  <p>Kendi tarzını yarat.</p>
-  <button onclick="koleksiyonaGit()">KOLEKSİYONU KEŞFET</button>
+
+<nav>
+<a href="#anasayfa">ANA SAYFA</a>
+<a href="#koleksiyon">KOLEKSİYON</a>
+<a href="#sepet">SEPETİM</a>
+</nav>
+
+<section class="hero" id="anasayfa">
+<h2>TARZINI ORTAYA ÇIKAR.</h2>
+<p>Kalite, zarafet ve sokak modasının buluşması.</p>
+<button onclick="document.getElementById('koleksiyon').scrollIntoView({behavior:'smooth'})">KOLEKSİYONU KEŞFET</button>
 </section>
+
 <section class="products" id="koleksiyon">
-  <h2>YENİ KOLEKSİYON</h2>
-  <div class="product">
-    <div class="product-image">
-      <div class="og-logo">OG</div>
-      ONVA GARDER
-    </div>
-    <h3>ONVA GARDER BLACK CAP</h3>
-    <p>Premium siyah şapka</p>
-    <p class="price">ÇOK YAKINDA</p>
-    <button onclick="sepeteEkle()">SEPETE EKLE</button>
-  </div>
+<h2>YENİ KOLEKSİYON</h2>
+<div class="grid">
+
+<div class="product">
+<div class="product-image"><div class="og-logo">OG</div>ONVA GARDER</div>
+<h3>BLACK PREMIUM CAP</h3>
+<p>Siyah premium şapka</p>
+<p class="price">Fiyat yakında</p>
+<button onclick="addCart('BLACK PREMIUM CAP')">SEPETE EKLE</button>
+</div>
+
+<div class="product">
+<div class="product-image"><div class="og-logo">OG</div>ONVA GARDER</div>
+<h3>GOLD LOGO T-SHIRT</h3>
+<p>Altın logolu premium tişört</p>
+<p class="price">Fiyat yakında</p>
+<button onclick="addCart('GOLD LOGO T-SHIRT')">SEPETE EKLE</button>
+</div>
+
+<div class="product">
+<div class="product-image"><div class="og-logo">OG</div>ONVA GARDER</div>
+<h3>BLACK POLO</h3>
+<p>Premium siyah polo yaka</p>
+<p class="price">Fiyat yakında</p>
+<button onclick="addCart('BLACK POLO')">SEPETE EKLE</button>
+</div>
+
+</div>
 </section>
-<footer>© 2026 ONVA GARDER</footer>
+
+<section class="cart" id="sepet">
+<h2>ALIŞVERİŞ SEPETİ</h2>
+<p>Sepetindeki ürün sayısı: <strong id="count">0</strong></p>
+<div id="cartItems">Sepetin şu anda boş.</div>
+</section>
+
+<footer>
+© 2026 ONVA GARDER | Tüm hakları saklıdır.
+</footer>
+
 <script>
-function sepeteEkle() {
-  alert("ONVA GARDER: Ürün sepete eklendi!");
+let cart=[];
+
+function addCart(name){
+cart.push(name);
+showCart();
+alert(name+" sepete eklendi!");
 }
-function koleksiyonaGit() {
-  document.getElementById("koleksiyon").scrollIntoView({
-    behavior: "smooth"
-  });
+
+function removeCart(index){
+cart.splice(index,1);
+showCart();
+}
+
+function showCart(){
+document.getElementById("count").textContent=cart.length;
+let area=document.getElementById("cartItems");
+
+if(cart.length===0){
+area.textContent="Sepetin şu anda boş.";
+return;
+}
+
+area.innerHTML="";
+
+cart.forEach((item,index)=>{
+let div=document.createElement("p");
+div.textContent=item+" ";
+let btn=document.createElement("button");
+btn.textContent="ÇIKAR";
+btn.onclick=()=>removeCart(index);
+div.appendChild(btn);
+area.appendChild(div);
+});
 }
 </script>
+
 </body>
 </html>
