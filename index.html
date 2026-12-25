@@ -124,6 +124,20 @@ area.appendChild(div);
 });
 }
 </script>
-
+<!-- ONVA GARDER YONETIM PANELI -->
+<section id="admin" style="background:#111;color:white;padding:25px;margin:20px;border:1px solid #c9a34a;border-radius:12px">
+<h2>ONVA GARDER YÖNETİM</h2>
+<input id="adminEmail" type="email" placeholder="E-posta">
+<input id="adminPassword" type="password" placeholder="Şifre">
+<button onclick="adminLogin()">Giriş Yap</button>
+<p id="adminMessage"></p>
+<div id="adminPanel" style="display:none">
+<h3>Ürün Ekle</h3>
+<input id="productName" placeholder="Ürün adı">
+<input id="productPrice" type="number" placeholder="Fiyat">
+<input id="productSize" placeholder="Bedenler: S,M,L,XL">
+<button onclick="addProduct()">Ürün Ekle</button>
+</div>
+</section>
 </body>
 </html>
