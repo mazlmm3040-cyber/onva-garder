@@ -95,7 +95,7 @@ alert("Sepete eklendi.");
 async function loadProducts(){
 const area=document.getElementById("productList");
 const {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});
-if(error){area.textContent="Ürünler yüklenemedi.";return;}
+if(error){area.textContent="Hata: "+error.message;return;}
 area.innerHTML="";
 data.forEach(p=>{
 const card=document.createElement("div");
