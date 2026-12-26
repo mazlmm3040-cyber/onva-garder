@@ -70,6 +70,10 @@ input{padding:12px;margin:6px;max-width:95%;border-radius:5px}
   <input id="productImage" type="file" accept="image/*">
 <br>
 <button onclick="addProduct()">ÜRÜNÜ KAYDET</button>
+  <hr>
+<h2>SİPARİŞLERİM</h2>
+<button onclick="loadOrders()">SİPARİŞLERİ GÖSTER</button>
+<div id="ordersList">Henüz siparişler yüklenmedi.</div>
 </div>
 </section>
 <footer>© 2026 ONVA GARDER</footer>
@@ -227,6 +231,48 @@ return;
 message.textContent="Siparişiniz başarıyla alındı!";
 cart=[];
 showCart();
+  }
+  async function loadOrders(){
+const area=document.getElementById("ordersList");
+area.textContent="Siparişler yükleniyor...";
+
+const {data,error}=await db
+.from("orders")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error){
+area.textContent="Hata: "+error.message;
+return;
+}
+
+area.innerHTML="";
+
+if(!data || data.length===0){
+area.textContent="Henüz sipariş yok.";
+return;
+}
+
+data.forEach(order=>{
+const card=document.createElement("div");
+card.style.border="1px solid gold";
+card.style.padding="12px";
+card.style.margin="10px 0";
+
+const info=document.createElement("p");
+info.textContent=
+"Müşteri: "+order.customer_name+
+" | Telefon: "+order.phone+
+" | Adres: "+order.address+
+" | Toplam: "+order.total+" TL"+
+" | Durum: "+order.status;
+
+const products=document.createElement("p");
+products.textContent="Ürünler: "+JSON.stringify(order.items);
+
+card.append(info,products);
+area.appendChild(card);
+});
   }
 </script>
 </body>
