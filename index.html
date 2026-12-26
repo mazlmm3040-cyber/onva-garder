@@ -125,6 +125,16 @@ area.appendChild(div);
 }
 </script>
 <!-- ONVA GARDER YONETIM PANELI -->
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://shuofeqqgzijuykpadkl.supabase.co";
+const SUPABASE_KEY = "BURAYA_KOPYALADIGIN_YAYINLANABILIR_ANAHTARI_YAPISTIR";
+
+const supabaseClient = supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+</script> 
 <section id="admin" style="background:#111;color:white;padding:25px;margin:20px;border:1px solid #c9a34a;border-radius:12px">
 <h2>ONVA GARDER YÖNETİM</h2>
 <input id="adminEmail" type="email" placeholder="E-posta">
