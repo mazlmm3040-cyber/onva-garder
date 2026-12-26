@@ -142,6 +142,7 @@ const {error}=await db.auth.signInWithPassword({email,password});
 if(error){message.textContent="Giriş hatası: "+error.message;return;}
 message.textContent="Giriş başarılı.";
 document.getElementById("adminPanel").style.display="block";
+loadOrders();
 }
 
 async function addProduct(){
