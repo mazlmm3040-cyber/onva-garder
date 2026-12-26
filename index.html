@@ -44,6 +44,15 @@ input{padding:12px;margin:6px;max-width:95%;border-radius:5px}
 <h2>SEPETİM</h2>
 <p>Ürün sayısı: <span id="count">0</span></p>
 <div id="cartItems">Sepetin boş.</div>
+  <h3>SİPARİŞ BİLGİLERİ</h3>
+
+<input id="customerName" placeholder="Adınız Soyadınız">
+<input id="customerPhone" type="tel" placeholder="Telefon Numaranız">
+<textarea id="customerAddress" placeholder="Teslimat Adresiniz"></textarea>
+
+<button onclick="placeOrder()">SİPARİŞİ TAMAMLA</button>
+
+<p id="orderMessage"></p>
 </section>
 <section id="admin">
 <h2>YÖNETİCİ GİRİŞİ</h2>
@@ -182,6 +191,43 @@ loadProducts();
 }
 
 loadProducts();
+  async function placeOrder(){
+const name=document.getElementById("customerName").value.trim();
+const phone=document.getElementById("customerPhone").value.trim();
+const address=document.getElementById("customerAddress").value.trim();
+const message=document.getElementById("orderMessage");
+
+if(!name||!phone||!address){
+message.textContent="Lütfen tüm bilgileri doldurun.";
+return;
+}
+
+if(cart.length===0){
+message.textContent="Sepetiniz boş.";
+return;
+}
+
+const total=cart.reduce((sum,p)=>sum+Number(p.price),0);
+
+message.textContent="Sipariş gönderiliyor...";
+
+const {error}=await db.from("orders").insert({
+customer_name:name,
+phone:phone,
+address:address,
+items:cart,
+total:total
+});
+
+if(error){
+message.textContent="Sipariş hatası: "+error.message;
+return;
+}
+
+message.textContent="Siparişiniz başarıyla alındı!";
+cart=[];
+showCart();
+  }
 </script>
 </body>
 </html>
