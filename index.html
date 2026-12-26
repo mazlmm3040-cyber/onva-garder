@@ -1,182 +1,143 @@
-<!DOCTYPE html>
+<!<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ONVA GARDER | Premium Streetwear</title>
+<title>ONVA GARDER</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px 15px;text-align:center;border-bottom:1px solid #b99746}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header,footer{text-align:center;padding:25px;border-bottom:1px solid #b99746}
 h1,h2{color:#d4af37}
-h1{letter-spacing:5px;margin:0}
-nav{padding:15px;text-align:center}
-nav a{color:white;text-decoration:none;margin:10px;font-size:13px}
-.hero{text-align:center;padding:85px 15px;background:linear-gradient(#111,#252018,#101010)}
-.hero h2{font-size:35px;letter-spacing:2px}
-.hero p{color:#bbb}
-button{background:#d4af37;border:0;padding:13px 20px;font-weight:bold;border-radius:5px;cursor:pointer}
-.products{padding:40px 15px;text-align:center;background:#171717}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1000px;margin:30px auto}
-.product{background:#222;padding:15px;border:1px solid #b99746;border-radius:10px}
-.product-image{height:220px;background:linear-gradient(145deg,#333,#080808);display:flex;align-items:center;justify-content:center;flex-direction:column;color:#d4af37;border-radius:7px}
-.og-logo{font-size:65px;font-weight:bold}
-.product h3{font-size:15px}
-.price{color:#d4af37;font-weight:bold}
-.cart{padding:30px;text-align:center}
-#cartItems{color:#ccc}
-footer{text-align:center;padding:30px;color:#aaa;border-top:1px solid #333}
+nav{text-align:center;padding:15px}
+nav a{color:white;margin:10px;text-decoration:none}
+.hero{text-align:center;padding:65px 15px;background:#211d14}
+button{background:#d4af37;color:#111;border:0;padding:12px 18px;border-radius:5px;font-weight:bold;margin:5px}
+.products,.cart,#admin{padding:25px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.product{background:#222;border:1px solid #b99746;padding:20px;border-radius:10px}
+input{padding:12px;margin:6px;max-width:95%;border-radius:5px}
+#admin{margin:20px;border:1px solid #b99746;border-radius:10px}
 </style>
 </head>
 <body>
-
 <header>
 <h1>ONVA GARDER</h1>
 <p>PREMIUM STREETWEAR</p>
 </header>
-
 <nav>
 <a href="#anasayfa">ANA SAYFA</a>
 <a href="#koleksiyon">KOLEKSİYON</a>
-<a href="#sepet">SEPETİM</a>
+<a href="#sepet">SEPET</a>
 </nav>
-
 <section class="hero" id="anasayfa">
 <h2>TARZINI ORTAYA ÇIKAR.</h2>
-<p>Kalite, zarafet ve sokak modasının buluşması.</p>
-<button onclick="document.getElementById('koleksiyon').scrollIntoView({behavior:'smooth'})">KOLEKSİYONU KEŞFET</button>
+<p>Kalite, zarafet ve sokak modası.</p>
+<button onclick="document.getElementById('koleksiyon').scrollIntoView()">KOLEKSİYONU KEŞFET</button>
 </section>
-
 <section class="products" id="koleksiyon">
-<h2>YENİ KOLEKSİYON</h2>
-<div class="grid">
-
-<div class="product">
-<div class="product-image"><div class="og-logo">OG</div>ONVA GARDER</div>
-<h3>BLACK PREMIUM CAP</h3>
-<p>Siyah premium şapka</p>
-<p class="price">Fiyat yakında</p>
-<button onclick="addCart('BLACK PREMIUM CAP')">SEPETE EKLE</button>
-</div>
-
-<div class="product">
-<div class="product-image"><div class="og-logo">OG</div>ONVA GARDER</div>
-<h3>GOLD LOGO T-SHIRT</h3>
-<p>Altın logolu premium tişört</p>
-<p class="price">Fiyat yakında</p>
-<button onclick="addCart('GOLD LOGO T-SHIRT')">SEPETE EKLE</button>
-</div>
-
-<div class="product">
-<div class="product-image"><div class="og-logo">OG</div>ONVA GARDER</div>
-<h3>BLACK POLO</h3>
-<p>Premium siyah polo yaka</p>
-<p class="price">Fiyat yakında</p>
-<button onclick="addCart('BLACK POLO')">SEPETE EKLE</button>
-</div>
-
-</div>
+<h2>KOLEKSİYON</h2>
+<div class="grid" id="productList">Ürünler yükleniyor...</div>
 </section>
-
 <section class="cart" id="sepet">
-<h2>ALIŞVERİŞ SEPETİ</h2>
-<p>Sepetindeki ürün sayısı: <strong id="count">0</strong></p>
-<div id="cartItems">Sepetin şu anda boş.</div>
+<h2>SEPETİM</h2>
+<p>Ürün sayısı: <span id="count">0</span></p>
+<div id="cartItems">Sepetin boş.</div>
 </section>
-
-<footer>
-© 2026 ONVA GARDER | Tüm hakları saklıdır.
-</footer>
-
-<script>
-let cart=[];
-
-function addCart(name){
-cart.push(name);
-showCart();
-alert(name+" sepete eklendi!");
-}
-
-function removeCart(index){
-cart.splice(index,1);
-showCart();
-}
-
-function showCart(){
-document.getElementById("count").textContent=cart.length;
-let area=document.getElementById("cartItems");
-
-if(cart.length===0){
-area.textContent="Sepetin şu anda boş.";
-return;
-}
-
-area.innerHTML="";
-
-cart.forEach((item,index)=>{
-let div=document.createElement("p");
-div.textContent=item+" ";
-let btn=document.createElement("button");
-btn.textContent="ÇIKAR";
-btn.onclick=()=>removeCart(index);
-div.appendChild(btn);
-area.appendChild(div);
-});
-}
-</script>
-<!-- ONVA GARDER YONETIM PANELI -->
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script>
-const SUPABASE_URL = "https://shuofeqqgzijuykpadkl.supabase.co";
-const SUPABASE_KEY = sb_publishable_s5BdAffa3GUDHxDYW7DBRg_2Yb23zsq
-
-const supabaseClient = supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-</script> 
-<section id="admin" style="background:#111;color:white;padding:25px;margin:20px;border:1px solid #c9a34a;border-radius:12px">
-<h2>ONVA GARDER YÖNETİM</h2>
+<section id="admin">
+<h2>YÖNETİCİ GİRİŞİ</h2>
 <input id="adminEmail" type="email" placeholder="E-posta">
 <input id="adminPassword" type="password" placeholder="Şifre">
-<button onclick="adminLogin()">Giriş Yap</button>
+<br>
+<button onclick="adminLogin()">GİRİŞ YAP</button>
 <p id="adminMessage"></p>
 <div id="adminPanel" style="display:none">
-<h3>Ürün Ekle</h3>
+<h2>ÜRÜN EKLE</h2>
 <input id="productName" placeholder="Ürün adı">
 <input id="productPrice" type="number" placeholder="Fiyat">
 <input id="productSize" placeholder="Bedenler: S,M,L,XL">
-<button onclick="addProduct()">Ürün Ekle</button>
+<input id="productDescription" placeholder="Ürün açıklaması">
+<br>
+<button onclick="addProduct()">ÜRÜNÜ KAYDET</button>
 </div>
 </section>
- <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
+<footer>© 2026 ONVA GARDER</footer>
 <script>
 const SUPABASE_URL = "https://shuofeqqgzijuykpadkl.supabase.co";
+const SUPABASE_KEY = "BURAYA_KENDI_SB_PUBLISHABLE_ANAHTARINI_YAPISTIR";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const SUPABASE_KEY = "BURAYA_KENDİ_SB_PUBLISHABLE_ANAHTARINI_YAPIŞTIR";
+let cart=[];
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-async function adminLogin() {
-  const email = document.getElementById("adminEmail").value;
-  const password = document.getElementById("adminPassword").value;
-
-  const { data, error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  document.getElementById("adminMessage").textContent =
-    error ? error.message : "Giriş başarılı!";
-
-  if (!error) {
-    document.getElementById("adminPanel").style.display = "block";
-  }
+function showCart(){
+document.getElementById("count").textContent=cart.length;
+const area=document.getElementById("cartItems");
+area.innerHTML="";
+if(cart.length===0){area.textContent="Sepetin boş.";return;}
+cart.forEach((p,i)=>{
+const row=document.createElement("p");
+row.textContent=p.name+" - "+p.price+" TL ";
+const btn=document.createElement("button");
+btn.textContent="ÇIKAR";
+btn.onclick=()=>{cart.splice(i,1);showCart();};
+row.appendChild(btn);
+area.appendChild(row);
+});
 }
+
+function addCart(name,price){
+cart.push({name,price});
+showCart();
+alert("Sepete eklendi.");
+}
+
+async function loadProducts(){
+const area=document.getElementById("productList");
+const {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});
+if(error){area.textContent="Ürünler yüklenemedi.";return;}
+area.innerHTML="";
+data.forEach(p=>{
+const card=document.createElement("div");
+card.className="product";
+const title=document.createElement("h3");
+title.textContent=p.name;
+const price=document.createElement("p");
+price.textContent=p.price+" TL";
+const sizes=document.createElement("p");
+sizes.textContent=p.sizes||"";
+const btn=document.createElement("button");
+btn.textContent="SEPETE EKLE";
+btn.onclick=()=>addCart(p.name,p.price);
+card.append(title,price,sizes,btn);
+area.appendChild(card);
+});
+if(data.length===0)area.textContent="Henüz ürün eklenmedi.";
+}
+
+async function adminLogin(){
+const email=document.getElementById("adminEmail").value;
+const password=document.getElementById("adminPassword").value;
+const message=document.getElementById("adminMessage");
+const {error}=await db.auth.signInWithPassword({email,password});
+if(error){message.textContent="Giriş hatası: "+error.message;return;}
+message.textContent="Giriş başarılı.";
+document.getElementById("adminPanel").style.display="block";
+}
+
+async function addProduct(){
+const name=document.getElementById("productName").value.trim();
+const price=Number(document.getElementById("productPrice").value);
+const sizes=document.getElementById("productSize").value.trim();
+const description=document.getElementById("productDescription").value.trim();
+const message=document.getElementById("adminMessage");
+if(!name||!price){message.textContent="Ürün adı ve fiyat gerekli.";return;}
+const {error}=await db.from("products").insert({name,price,sizes,description,is_active:true,stock:0});
+if(error){message.textContent="Kayıt hatası: "+error.message;return;}
+message.textContent="Ürün kaydedildi.";
+loadProducts();
+}
+loadProducts();
 </script>
 </body>
 </html>
