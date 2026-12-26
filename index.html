@@ -149,5 +149,34 @@ const supabaseClient = supabase.createClient(
 <button onclick="addProduct()">Ürün Ekle</button>
 </div>
 </section>
+ <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const SUPABASE_URL = "https://shuofeqqgzijuykpadkl.supabase.co";
+
+const SUPABASE_KEY = "BURAYA_KENDİ_SB_PUBLISHABLE_ANAHTARINI_YAPIŞTIR";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+async function adminLogin() {
+  const email = document.getElementById("adminEmail").value;
+  const password = document.getElementById("adminPassword").value;
+
+  const { data, error } = await supabaseClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  document.getElementById("adminMessage").textContent =
+    error ? error.message : "Giriş başarılı!";
+
+  if (!error) {
+    document.getElementById("adminPanel").style.display = "block";
+  }
+}
+</script>
 </body>
 </html>
