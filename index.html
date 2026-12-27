@@ -260,20 +260,25 @@ async function loadOrders(){
 
   data.forEach(order=>{
     const card=document.createElement("div");
-    card.style.border="1px solid gold";
-    card.style.padding="12px";
-    card.style.margin="10px 0";
+    card.style.cssText="background:#111;border:1px solid #d4af37;border-radius:12px;padding:16px;margin:15px 0;color:white;";
+
+    const title=document.createElement("h3");
+    title.textContent="SİPARİŞ NO: "+order.id;
+    title.style.color="#d4af37";
 
     const info=document.createElement("p");
     info.textContent=
-      "Sipariş No: "+order.id+
-      " | Müşteri: "+order.customer_name+
-      " | Telefon: "+order.phone+
-      " | Adres: "+order.address+
-      " | Toplam: "+order.total+" TL";
+      "Müşteri: "+order.customer_name+
+      "\nTelefon: "+order.phone+
+      "\nAdres: "+order.address+
+      "\nToplam: "+order.total+" TL";
+    info.style.whiteSpace="pre-line";
 
     const products=document.createElement("p");
     products.textContent="Ürünler: "+JSON.stringify(order.items);
+
+    const statusTitle=document.createElement("p");
+    statusTitle.textContent="SİPARİŞ DURUMU";
 
     const status=document.createElement("select");
     ["Alındı","Hazırlanıyor","Kargoya Verildi","Teslim Edildi"].forEach(s=>{
@@ -283,28 +288,27 @@ async function loadOrders(){
       status.appendChild(option);
     });
     status.value=order.order_status || "Alındı";
-    status.style.display="block";
-    status.style.width="100%";
-    status.style.padding="10px";
+    status.style.cssText="width:100%;padding:12px;margin:5px 0;";
+
+    const companyTitle=document.createElement("p");
+    companyTitle.textContent="KARGO FİRMASI";
 
     const company=document.createElement("input");
     company.placeholder="Kargo firması";
     company.value=order.tracking_company || "";
-    company.style.width="100%";
-    company.style.padding="10px";
+    company.style.cssText="width:100%;padding:12px;margin:5px 0;";
+
+    const numberTitle=document.createElement("p");
+    numberTitle.textContent="KARGO TAKİP NUMARASI";
 
     const number=document.createElement("input");
     number.placeholder="Kargo takip numarası";
     number.value=order.tracking_number || "";
-    number.style.width="100%";
-    number.style.padding="10px";
+    number.style.cssText="width:100%;padding:12px;margin:5px 0;";
 
     const save=document.createElement("button");
     save.textContent="SİPARİŞİ GÜNCELLE";
-    save.style.width="100%";
-    save.style.padding="12px";
-    save.style.marginTop="10px";
-    save.style.background="#d4af37";
+    save.style.cssText="width:100%;padding:14px;background:#d4af37;color:black;font-weight:bold;margin-top:10px;";
 
     save.onclick=async()=>{
       const {error}=await db
@@ -317,7 +321,7 @@ async function loadOrders(){
         .eq("id",order.id);
 
       if(error){
-        alert("Güncelleme hatası: "+error.message);
+        alert("Hata: "+error.message);
         return;
       }
 
@@ -325,10 +329,10 @@ async function loadOrders(){
       loadOrders();
     };
 
-    card.append(info,products,status,company,number,save);
+    card.append(title,info,products,statusTitle,status,companyTitle,company,numberTitle,number,save);
     area.appendChild(card);
   });
-}
+    }
 </script>
   
 <section id="orderTracking" style="background:#111;color:white;padding:25px;margin:20px 0;border:1px solid #c9a227;border-radius:12px;">
