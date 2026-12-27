@@ -48,6 +48,7 @@ input{padding:12px;margin:6px;max-width:95%;border-radius:5px}
 
 <input id="customerName" placeholder="Adınız Soyadınız">
 <input id="customerPhone" type="tel" placeholder="Telefon Numaranız">
+  <input id="customerEmail" type="email" placeholder="E-posta Adresiniz" required>
 <textarea id="customerAddress" placeholder="Teslimat Adresiniz"></textarea>
 
 <button onclick="placeOrder()">SİPARİŞİ TAMAMLA</button>
@@ -199,10 +200,14 @@ loadProducts();
   async function placeOrder(){
 const name=document.getElementById("customerName").value.trim();
 const phone=document.getElementById("customerPhone").value.trim();
+const email=document.getElementById("customerEmail").value.trim();
 const address=document.getElementById("customerAddress").value.trim();
 const message=document.getElementById("orderMessage");
 
-if(!name||!phone||!address){
+if(!name||!phone||!address||!email){
+message.textContent="Lütfen tüm bilgileri doldurun.";
+return;
+}
 message.textContent="Lütfen tüm bilgileri doldurun.";
 return;
 }
@@ -218,6 +223,7 @@ message.textContent="Sipariş gönderiliyor...";
 
 const {error}=await db.from("orders").insert({
 customer_name:name,
+  customer_email:email,
 phone:phone,
 address:address,
 items:cart,
