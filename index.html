@@ -237,48 +237,98 @@ message.textContent="Siparişiniz başarıyla alındı!";
 cart=[];
 showCart();
   }
-  async function loadOrders(){
-const area=document.getElementById("ordersList");
-area.textContent="Siparişler yükleniyor...";
+async function loadOrders(){
+  const area=document.getElementById("ordersList");
+  area.textContent="Siparişler yükleniyor...";
 
-const {data,error}=await db
-.from("orders")
-.select("*")
-.order("created_at",{ascending:false});
+  const {data,error}=await db
+    .from("orders")
+    .select("*")
+    .order("created_at",{ascending:false});
 
-if(error){
-area.textContent="Hata: "+error.message;
-return;
-}
-
-area.innerHTML="";
-
-if(!data || data.length===0){
-area.textContent="Henüz sipariş yok.";
-return;
-}
-
-data.forEach(order=>{
-const card=document.createElement("div");
-card.style.border="1px solid gold";
-card.style.padding="12px";
-card.style.margin="10px 0";
-
-const info=document.createElement("p");
-info.textContent=
-"Müşteri: "+order.customer_name+
-" | Telefon: "+order.phone+
-" | Adres: "+order.address+
-" | Toplam: "+order.total+" TL"+
-" | Durum: "+order.status;
-
-const products=document.createElement("p");
-products.textContent="Ürünler: "+JSON.stringify(order.items);
-
-card.append(info,products);
-area.appendChild(card);
-});
+  if(error){
+    area.textContent="Hata: "+error.message;
+    return;
   }
+
+  area.innerHTML="";
+
+  if(!data || data.length===0){
+    area.textContent="Henüz sipariş yok.";
+    return;
+  }
+
+  data.forEach(order=>{
+    const card=document.createElement("div");
+    card.style.border="1px solid gold";
+    card.style.padding="12px";
+    card.style.margin="10px 0";
+
+    const info=document.createElement("p");
+    info.textContent=
+      "Sipariş No: "+order.id+
+      " | Müşteri: "+order.customer_name+
+      " | Telefon: "+order.phone+
+      " | Adres: "+order.address+
+      " | Toplam: "+order.total+" TL";
+
+    const products=document.createElement("p");
+    products.textContent="Ürünler: "+JSON.stringify(order.items);
+
+    const status=document.createElement("select");
+    ["Alındı","Hazırlanıyor","Kargoya Verildi","Teslim Edildi"].forEach(s=>{
+      const option=document.createElement("option");
+      option.value=s;
+      option.textContent=s;
+      status.appendChild(option);
+    });
+    status.value=order.order_status || "Alındı";
+    status.style.display="block";
+    status.style.width="100%";
+    status.style.padding="10px";
+
+    const company=document.createElement("input");
+    company.placeholder="Kargo firması";
+    company.value=order.tracking_company || "";
+    company.style.width="100%";
+    company.style.padding="10px";
+
+    const number=document.createElement("input");
+    number.placeholder="Kargo takip numarası";
+    number.value=order.tracking_number || "";
+    number.style.width="100%";
+    number.style.padding="10px";
+
+    const save=document.createElement("button");
+    save.textContent="SİPARİŞİ GÜNCELLE";
+    save.style.width="100%";
+    save.style.padding="12px";
+    save.style.marginTop="10px";
+    save.style.background="#d4af37";
+
+    save.onclick=async()=>{
+      const {error}=await db
+        .from("orders")
+        .update({
+          order_status:status.value,
+          tracking_company:company.value,
+          tracking_number:number.value
+        })
+        .eq("id",order.id);
+
+      if(error){
+        alert("Güncelleme hatası: "+error.message);
+        return;
+      }
+
+      alert("Sipariş güncellendi!");
+      loadOrders();
+    };
+
+    card.append(info,products,status,company,number,save);
+    area.appendChild(card);
+  });
+}
 </script>
   
 <section id="orderTracking" style="background:#111;color:white;padding:25px;margin:20px 0;border:1px solid #c9a227;border-radius:12px;">
