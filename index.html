@@ -280,5 +280,63 @@ area.appendChild(card);
 });
   }
 </script>
+  
+<section id="orderTracking" style="background:#111;color:white;padding:25px;margin:20px 0;border:1px solid #c9a227;border-radius:12px;">
+  <h2 style="color:#d4af37;text-align:center;">SİPARİŞ TAKİP</h2>
+  <p style="text-align:center;">Siparişinizin durumunu öğrenin.</p>
+
+  <input id="trackOrderId" type="text" placeholder="Sipariş numaranız"
+    style="width:100%;padding:13px;margin:8px 0;">
+
+  <input id="trackPhone" type="tel" placeholder="Telefon numaranız"
+    style="width:100%;padding:13px;margin:8px 0;">
+
+  <button onclick="trackMyOrder()"
+    style="width:100%;padding:14px;background:#d4af37;color:black;border:0;font-weight:bold;">
+    SİPARİŞİMİ SORGULA
+  </button>
+
+  <p id="trackResult" style="margin-top:18px;text-align:center;"></p>
+</section>
+
+<script>
+async function trackMyOrder() {
+  const orderId = document.getElementById("trackOrderId").value.trim();
+  const phone = document.getElementById("trackPhone").value.trim();
+  const result = document.getElementById("trackResult");
+
+  if (!orderId || !phone) {
+    result.textContent = "Sipariş numarası ve telefon numaranızı girin.";
+    return;
+  }
+
+  result.textContent = "Sipariş aranıyor...";
+
+  try {
+    const { data, error } = await db.rpc("track_order", {
+      p_order_id: orderId,
+      p_phone: phone
+    });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      result.textContent = "Sipariş bulunamadı. Bilgilerinizi kontrol edin.";
+      return;
+    }
+
+    const order = data[0];
+
+    result.textContent =
+      "Sipariş durumu: " + order.order_status +
+      (order.tracking_company ? " | Kargo: " + order.tracking_company : "") +
+      (order.tracking_number ? " | Takip numarası: " + order.tracking_number : "");
+
+  } catch (error) {
+    result.textContent = "Sorgulama hatası: " + error.message;
+  }
+}
+</script>
+
 </body>
 </html>
