@@ -562,5 +562,28 @@ Sipariş verilmeden önce ürünün adı, fiyatı, ödeme ve teslimat bilgileri 
 <a href="https://wa.me/905312292749" target="_blank" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:15px 20px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:9999;">
 WHATSAPP İLE İLETİŞİM
 </a>
+<script>
+document.addEventListener("DOMContentLoaded",function(){
+
+const arama=document.getElementById("urunArama");
+
+if(!arama)return;
+
+arama.addEventListener("input",function(){
+
+const kelime=arama.value.toLocaleLowerCase("tr-TR").trim();
+
+document.querySelectorAll(".product").forEach(function(urun){
+
+const metin=urun.textContent.toLocaleLowerCase("tr-TR");
+
+urun.style.display=metin.includes(kelime)?"":"none";
+
+});
+
+});
+
+});
+</script>
 </body>
 </html>
