@@ -578,7 +578,7 @@ alert("Son fotoğrafı silemezsiniz. Önce başka fotoğraf ekleyin.");
 return;
 }
 
-if(!confirm("Bu fotoğrafı silmek istiyor musunuz?"))return;
+if(!confirm("Bu fotoğrafı mağazadan ve depodan silmek istiyor musunuz?"))return;
 
 const newImages=images.filter((item,i)=>i!==index);
 
@@ -595,11 +595,30 @@ alert("Fotoğraf silinemedi: "+error.message);
 return;
 }
 
-alert("Fotoğraf silindi.");
+const marker="/storage/v1/object/public/products/";
+const markerIndex=url.indexOf(marker);
+
+if(markerIndex!==-1){
+const storagePath=decodeURIComponent(
+url.substring(markerIndex+marker.length)
+);
+
+const {error:storageError}=await db.storage
+.from("products")
+.remove([storagePath]);
+
+if(storageError){
+alert("Fotoğraf mağazadan kaldırıldı ancak depodaki dosya silinemedi: "+storageError.message);
+loadAdminProducts();
+loadProducts();
+return;
+}
+}
+
+alert("Fotoğraf mağazadan ve depodan silindi!");
 loadAdminProducts();
 loadProducts();
 };
-
 photoBox.append(img,remove);
 card.append(photoBox);
 });
