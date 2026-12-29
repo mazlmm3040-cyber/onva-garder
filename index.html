@@ -446,7 +446,7 @@ const name=document.getElementById("productName").value.trim();
 const price=Number(document.getElementById("productPrice").value);
 const sizes=document.getElementById("productSize").value.trim();
 const description=document.getElementById("productDescription").value.trim();
-const file=document.getElementById("productImage").files[0];
+const files=Array.from(document.getElementById("productImages").files);
 const message=document.getElementById("adminMessage");
 
 if(!name||!price){
@@ -454,13 +454,16 @@ message.textContent="Ürün adı ve fiyat gerekli.";
 return;
 }
 
-if(!file){
-message.textContent="Lütfen ürün fotoğrafı seç.";
+if(files.length===0){
+message.textContent="Lütfen ürün fotoğraflarını seç.";
 return;
 }
 
-message.textContent="Fotoğraf yükleniyor...";
+message.textContent="Fotoğraflar yükleniyor...";
 
+const imageUrls=[];
+
+for(const file of files){
 const fileName=crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9.-]/g,"_");
 
 const {error:uploadError}=await db.storage.from("products").upload(fileName,file);
@@ -471,13 +474,16 @@ return;
 }
 
 const {data:urlData}=db.storage.from("products").getPublicUrl(fileName);
+imageUrls.push(urlData.publicUrl);
+}
 
 const {error}=await db.from("products").insert({
 name,
 price,
 sizes,
 description,
-image_url:urlData.publicUrl,
+image_url:imageUrls[0],
+images:imageUrls,
 is_active:true,
 stock:0
 });
@@ -487,10 +493,10 @@ message.textContent="Kayıt hatası: "+error.message;
 return;
 }
 
-message.textContent="Ürün ve fotoğraf kaydedildi!";
+message.textContent="Ürün ve tüm fotoğrafları kaydedildi!";
+document.getElementById("productImages").value="";
 loadProducts();
 }
-
 loadProducts();
   
   async function placeOrder(){
