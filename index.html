@@ -591,8 +591,28 @@ alert("Ürün başarıyla güncellendi!");
 loadAdminProducts();
 loadProducts();
 };
+const del=document.createElement("button");
+del.textContent="ÜRÜNÜ SİL";
+del.style.cssText="background:#b00020;color:white;padding:12px;margin:8px;";
 
-card.append(title,edit);
+del.onclick=async()=>{
+if(!confirm("Bu ürünü kalıcı olarak silmek istiyor musun?"))return;
+
+const {error}=await db
+.from("products")
+.delete()
+.eq("id",p.id);
+
+if(error){
+alert("Silme hatası: "+error.message);
+return;
+}
+
+alert("Ürün silindi.");
+loadAdminProducts();
+loadProducts();
+};
+card.append(title,edit,del);
 area.appendChild(card);
 });
 }
