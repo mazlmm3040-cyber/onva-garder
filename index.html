@@ -314,6 +314,10 @@ style="width:100%;padding:15px;border-radius:8px;border:1px solid #b99746;backgr
 <input id="productImages" type="file" accept="image/*" multiple>
 <br>
 <button onclick="addProduct()">ÜRÜNÜ KAYDET</button>
+<hr>
+<h2>ÜRÜNLERİMİ DÜZENLE</h2>
+<button onclick="loadAdminProducts()">ÜRÜNLERİMİ GÖSTER</button>
+<div id="adminProducts"></div>
   <hr>
 <h2>SİPARİŞLERİM</h2>
 <button onclick="loadOrders()">SİPARİŞLERİ GÖSTER</button>
@@ -519,6 +523,79 @@ document.getElementById("productImages").value="";
 loadProducts();
 }
 loadProducts();
+async function loadAdminProducts(){
+const area=document.getElementById("adminProducts");
+area.textContent="Ürünler yükleniyor...";
+
+const {data,error}=await db
+.from("products")
+.select("*")
+.order("created_at",{ascending:false});
+
+if(error){
+area.textContent="Hata: "+error.message;
+return;
+}
+
+area.innerHTML="";
+
+if(!data||data.length===0){
+area.textContent="Henüz ürün yok.";
+return;
+}
+
+data.forEach(p=>{
+const card=document.createElement("div");
+card.style.cssText="border:1px solid #ccc;padding:15px;margin:10px 0;";
+
+const title=document.createElement("h3");
+title.textContent=p.name+" - "+p.price+" TL";
+
+const edit=document.createElement("button");
+edit.textContent="ÜRÜNÜ DÜZENLE";
+
+edit.onclick=async()=>{
+const name=prompt("Ürün adı:",p.name);
+if(name===null)return;
+
+const price=prompt("Ürün fiyatı:",p.price);
+if(price===null)return;
+
+const sizes=prompt("Bedenler:",p.sizes||"");
+if(sizes===null)return;
+
+const description=prompt("Ürün açıklaması:",p.description||"");
+if(description===null)return;
+
+if(!name.trim()||!Number(price)||Number(price)<=0){
+alert("Ürün adı ve geçerli fiyat girin.");
+return;
+}
+
+const {error}=await db
+.from("products")
+.update({
+name:name.trim(),
+price:Number(price),
+sizes:sizes.trim(),
+description:description.trim()
+})
+.eq("id",p.id);
+
+if(error){
+alert("Güncelleme hatası: "+error.message);
+return;
+}
+
+alert("Ürün başarıyla güncellendi!");
+loadAdminProducts();
+loadProducts();
+};
+
+card.append(title,edit);
+area.appendChild(card);
+});
+}
   
   async function placeOrder(){
 const name=document.getElementById("customerName").value.trim();
