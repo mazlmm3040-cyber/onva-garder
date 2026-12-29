@@ -523,7 +523,7 @@ document.getElementById("productImages").value="";
 loadProducts();
 }
 loadProducts();
-async function loadAdminProducts(){
+  async function loadAdminProducts(){
 const area=document.getElementById("adminProducts");
 area.textContent="Ürünler yükleniyor...";
 
@@ -550,6 +550,124 @@ card.style.cssText="border:1px solid #ccc;padding:15px;margin:10px 0;";
 
 const title=document.createElement("h3");
 title.textContent=p.name+" - "+p.price+" TL";
+card.append(title);
+
+const images=Array.isArray(p.images)&&p.images.length
+?p.images
+:(p.image_url?[p.image_url]:[]);
+
+const photoTitle=document.createElement("p");
+photoTitle.textContent="ÜRÜN FOTOĞRAFLARI";
+card.append(photoTitle);
+
+images.forEach((url,index)=>{
+const photoBox=document.createElement("div");
+photoBox.style.cssText="display:inline-block;margin:6px;vertical-align:top;";
+
+const img=document.createElement("img");
+img.src=url;
+img.style.cssText="width:85px;height:85px;object-fit:cover;border:1px solid #ccc;";
+
+const remove=document.createElement("button");
+remove.textContent="FOTOĞRAFI SİL";
+remove.style.cssText="display:block;background:#b00020;color:white;padding:6px;margin-top:5px;";
+
+remove.onclick=async()=>{
+if(images.length===1){
+alert("Son fotoğrafı silemezsiniz. Önce başka fotoğraf ekleyin.");
+return;
+}
+
+if(!confirm("Bu fotoğrafı silmek istiyor musunuz?"))return;
+
+const newImages=images.filter((item,i)=>i!==index);
+
+const {error}=await db
+.from("products")
+.update({
+images:newImages,
+image_url:newImages[0]
+})
+.eq("id",p.id);
+
+if(error){
+alert("Fotoğraf silinemedi: "+error.message);
+return;
+}
+
+alert("Fotoğraf silindi.");
+loadAdminProducts();
+loadProducts();
+};
+
+photoBox.append(img,remove);
+card.append(photoBox);
+});
+
+const addPhoto=document.createElement("input");
+addPhoto.type="file";
+addPhoto.accept="image/*";
+addPhoto.multiple=true;
+addPhoto.style.cssText="display:block;margin:12px 0;";
+
+const uploadButton=document.createElement("button");
+uploadButton.textContent="YENİ FOTOĞRAF EKLE";
+
+uploadButton.onclick=async()=>{
+const files=Array.from(addPhoto.files);
+
+if(files.length===0){
+alert("Önce fotoğraf seçin.");
+return;
+}
+
+uploadButton.disabled=true;
+uploadButton.textContent="Fotoğraflar yükleniyor...";
+
+const newImages=[...images];
+
+for(const file of files){
+const path="products/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+file.name;
+
+const {error:uploadError}=await db.storage
+.from("products")
+.upload(path,file,{contentType:file.type});
+
+if(uploadError){
+alert("Fotoğraf yükleme hatası: "+uploadError.message);
+uploadButton.disabled=false;
+uploadButton.textContent="YENİ FOTOĞRAF EKLE";
+return;
+}
+
+const {data:urlData}=db.storage
+.from("products")
+.getPublicUrl(path);
+
+newImages.push(urlData.publicUrl);
+}
+
+const {error:updateError}=await db
+.from("products")
+.update({
+images:newImages,
+image_url:newImages[0]
+})
+.eq("id",p.id);
+
+if(updateError){
+alert("Ürün güncellenemedi: "+updateError.message);
+uploadButton.disabled=false;
+uploadButton.textContent="YENİ FOTOĞRAF EKLE";
+return;
+}
+
+alert("Yeni fotoğraflar eklendi!");
+loadAdminProducts();
+loadProducts();
+};
+
+card.append(addPhoto,uploadButton);
 
 const edit=document.createElement("button");
 edit.textContent="ÜRÜNÜ DÜZENLE";
@@ -591,6 +709,7 @@ alert("Ürün başarıyla güncellendi!");
 loadAdminProducts();
 loadProducts();
 };
+
 const del=document.createElement("button");
 del.textContent="ÜRÜNÜ SİL";
 del.style.cssText="background:#b00020;color:white;padding:12px;margin:8px;";
@@ -612,11 +731,11 @@ alert("Ürün silindi.");
 loadAdminProducts();
 loadProducts();
 };
-card.append(title,edit,del);
+
+card.append(edit,del);
 area.appendChild(card);
 });
 }
-  
   async function placeOrder(){
 const name=document.getElementById("customerName").value.trim();
 const phone=document.getElementById("customerPhone").value.trim();
