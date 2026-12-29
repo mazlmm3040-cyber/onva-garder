@@ -350,34 +350,86 @@ showCart();
 alert("Sepete eklendi.");
 }
 
+function showProductDetails(p){
+const modal=document.createElement("div");
+modal.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;";
+
+const box=document.createElement("div");
+box.style.cssText="background:white;color:#111;width:100%;max-width:450px;max-height:90vh;overflow:auto;padding:20px;";
+
+const close=document.createElement("button");
+close.textContent="KAPAT ✕";
+close.onclick=()=>modal.remove();
+
+const img=document.createElement("img");
+img.src=p.image_url;
+img.style.cssText="width:100%;max-height:350px;object-fit:contain;";
+
+const name=document.createElement("h2");
+name.textContent=p.name;
+
+const price=document.createElement("h3");
+price.textContent=p.price+" TL";
+
+const sizes=document.createElement("p");
+sizes.textContent="Bedenler: "+(p.sizes||"Belirtilmemiş");
+
+const description=document.createElement("p");
+description.textContent=p.description||"Ürün açıklaması bulunmuyor.";
+
+const add=document.createElement("button");
+add.textContent="SEPETE EKLE";
+add.onclick=()=>{
+addCart(p.name,p.price);
+modal.remove();
+};
+
+box.append(close,img,name,price,sizes,description,add);
+modal.appendChild(box);
+document.body.appendChild(modal);
+}
+
 async function loadProducts(){
 const area=document.getElementById("productList");
 const {data,error}=await db.from("products").select("*").eq("is_active",true).order("created_at",{ascending:false});
+
 if(error){area.textContent="Hata: "+error.message;return;}
+
 area.innerHTML="";
+
 data.forEach(p=>{
 const card=document.createElement("div");
 card.className="product";
+
 const title=document.createElement("h3");
-  const img=document.createElement("img");
+title.textContent=p.name;
+
+const img=document.createElement("img");
 img.src=p.image_url;
 img.style.width="100%";
 img.style.borderRadius="8px";
 img.style.marginBottom="10px";
-title.textContent=p.name;
+
 const price=document.createElement("p");
 price.textContent=p.price+" TL";
+
 const sizes=document.createElement("p");
 sizes.textContent=p.sizes||"";
+
+const detail=document.createElement("button");
+detail.textContent="ÜRÜNÜ İNCELE";
+detail.onclick=()=>showProductDetails(p);
+
 const btn=document.createElement("button");
 btn.textContent="SEPETE EKLE";
 btn.onclick=()=>addCart(p.name,p.price);
-card.append(img,title,price,sizes,btn);
+
+card.append(img,title,price,sizes,detail,btn);
 area.appendChild(card);
 });
+
 if(data.length===0)area.textContent="Henüz ürün eklenmedi.";
 }
-
 async function adminLogin(){
 const email=document.getElementById("adminEmail").value;
 const password=document.getElementById("adminPassword").value;
