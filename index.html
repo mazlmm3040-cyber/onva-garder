@@ -7,6 +7,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 
+
+
 * {
   box-sizing: border-box;
 }
@@ -16,300 +18,213 @@ html {
 }
 
 body {
-  margin: 0;
-  background: #f7f6f2;
-  color: #171717;
+  margin: 0 !important;
+  background: #f7f5ef !important;
+  color: #24221e !important;
   font-family: Arial, sans-serif;
 }
 
 header {
-  background: #fff;
+  background: #fff !important;
+  color: #222 !important;
+  padding: 22px 15px !important;
   text-align: center;
-  padding: 22px 12px;
-  border-bottom: 1px solid #eee;
+  border-bottom: 1px solid #e8dfce;
 }
 
 header h1 {
-  color: #b99746;
-  font-size: 32px;
+  color: #a98537 !important;
   letter-spacing: 5px;
-  margin: 5px 0;
+  margin: 0;
+  font-size: 27px;
 }
 
 header p {
-  color: #333;
+  color: #777 !important;
+  letter-spacing: 3px;
   font-size: 11px;
-  letter-spacing: 4px;
 }
 
-h1, h2, h3 {
-  color: #171717;
+body > section {
+  color: #24221e !important;
+}
+
+body > section:nth-of-type(1) {
+  background: #f7f5ef !important;
+}
+
+body > section:nth-of-type(1) input {
+  background: #fff !important;
+  color: #222 !important;
+  border: 1px solid #dfd3bb !important;
+  border-radius: 25px !important;
+}
+
+body > section:nth-of-type(1) > div > div {
+  scrollbar-width: none;
+}
+
+body > section:nth-of-type(1) button {
+  background: #fff !important;
+  color: #29251e !important;
+  border: 1px solid #d5bd89 !important;
+  border-radius: 25px !important;
+  padding: 11px 20px !important;
+  white-space: nowrap;
+}
+
+body > section:nth-of-type(2) {
+  background: linear-gradient(120deg,#f1eadc,#fff,#e9dfcc) !important;
+  color: #222 !important;
+  padding: 65px 20px !important;
+}
+
+body > section:nth-of-type(2) h2 {
+  color: #9a752e !important;
+  font-size: clamp(27px, 6vw, 44px) !important;
+}
+
+body > section:nth-of-type(2) p {
+  color: #514b40 !important;
+}
+
+body > section:nth-of-type(3),
+body > section:nth-of-type(4),
+body > section:nth-of-type(5) {
+  background: #fff !important;
+  color: #222 !important;
+  border-color: #e5dac5 !important;
+}
+
+body > section:nth-of-type(3) p,
+body > section:nth-of-type(4) p,
+body > section:nth-of-type(5) p {
+  color: #68645d !important;
+}
+
+body > section:nth-of-type(3) > div > div,
+body > section:nth-of-type(4) > div > div {
+  background: #faf8f3 !important;
+  color: #222 !important;
+  border: 1px solid #e5dac5 !important;
+  border-radius: 14px;
 }
 
 nav {
-  position: sticky;
-  top: 0;
-  z-index: 100;
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 22px;
-  padding: 15px 10px;
-  background: #fff;
-  border-bottom: 1px solid #eee;
+  gap: 25px;
+  padding: 16px;
+  background: #fff !important;
+  border-top: 1px solid #eee5d6;
+  border-bottom: 1px solid #eee5d6;
 }
 
 nav a {
-  color: #171717;
+  color: #29251e !important;
   text-decoration: none;
-  font-size: 12px;
   font-weight: bold;
+  font-size: 13px;
 }
 
-nav a:hover {
-  color: #b99746;
-}
-
-.hero {
-  min-height: 390px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  padding: 45px 20px;
-  background: linear-gradient(120deg, #eee9df, #fff, #e8e1d3);
-}
-
-.hero h2 {
-  color: #171717;
-  font-size: clamp(30px, 6vw, 58px);
-  letter-spacing: 3px;
-}
-
-.hero p {
-  color: #555;
-  font-size: 16px;
-}
-
-button {
-  background: #171717;
-  color: #fff;
-  border: 1px solid #171717;
-  border-radius: 4px;
-  padding: 13px 18px;
-  font-weight: bold;
-  cursor: pointer;
-  transition: .2s;
-}
-
-button:hover {
-  background: #b99746;
-  border-color: #b99746;
-  color: #fff;
-}
-
-.products {
-  max-width: 1250px;
-  margin: auto;
-  padding: 35px 15px;
-  text-align: center;
-}
-
-.products h2 {
-  font-size: 25px;
-  letter-spacing: 2px;
-  margin-bottom: 25px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
-}
-
-.product {
-  background: #fff;
-  color: #171717;
-  border: 1px solid #eee;
-  border-radius: 7px;
-  padding: 10px;
-  text-align: left;
-  box-shadow: 0 2px 8px rgba(0,0,0,.04);
-  transition: .2s;
-}
-
-.product:hover {
-  box-shadow: 0 5px 18px rgba(0,0,0,.09);
-}
-
-.product img {
-  width: 100%;
-  height: 250px;
-  object-fit: cover;
-  border-radius: 5px;
-}
-
-.product h3 {
-  color: #171717;
-  font-size: 15px;
-  margin: 10px 0 6px;
-}
-
-.product p {
-  color: #555;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.product button {
-  width: 100%;
-  margin: 5px 0;
-  padding: 11px 5px;
-  font-size: 12px;
-}
-
+.products,
 .cart {
-  padding: 35px 15px;
-  background: #fff;
-  border-top: 1px solid #eee;
-  border-bottom: 1px solid #eee;
+  background: #f7f5ef !important;
+  color: #222 !important;
+  padding: 30px 15px !important;
+}
+
+.products h2,
+.cart h2 {
+  color: #28241e !important;
   text-align: center;
 }
 
-.cart h2 {
-  color: #171717;
-}
-
-#cartItems {
-  max-width: 600px;
+.grid,
+#productList {
+  display: grid !important;
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  gap: 16px !important;
+  max-width: 1200px;
   margin: 20px auto;
 }
 
-#cartItems p {
-  padding: 12px;
-  border-bottom: 1px solid #eee;
+#productList > div {
+  background: #fff !important;
+  color: #222 !important;
+  border: 1px solid #eee7da !important;
+  border-radius: 13px !important;
+  overflow: hidden;
+  padding: 10px;
 }
 
-input, textarea, select {
-  display: block;
-  width: 100%;
-  max-width: 500px;
-  padding: 13px;
-  margin: 12px auto;
-  background: #fff;
-  color: #171717;
-  border: 1px solid #ddd;
-  border-radius: 5px;
-  font-size: 15px;
+#productList img {
+  max-width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 9px;
 }
 
-input:focus, textarea:focus, select:focus {
-  outline: none;
-  border-color: #b99746;
-}
-
-textarea {
-  min-height: 100px;
-}
-
-#admin, #adminPanel {
-  max-width: 950px;
-  margin: 35px auto;
-  padding: 25px 15px;
-  background: #fff;
-  border: 1px solid #e5e0d5;
+button {
+  cursor: pointer;
+  background: #a98537 !important;
+  color: #fff !important;
+  border: 1px solid #a98537 !important;
   border-radius: 8px;
-  text-align: center;
+  padding: 11px 16px;
 }
 
-#ordersList {
-  text-align: left;
-  margin-top: 20px;
+input,
+textarea,
+select {
+  max-width: 100%;
+}
+
+input,
+textarea,
+select {
+  background: #fff !important;
+  color: #222 !important;
+  border: 1px solid #ded5c5 !important;
+  border-radius: 8px;
+  padding: 11px;
 }
 
 footer {
-  text-align: center;
-  padding: 30px 15px;
-  background: #171717;
-  color: #d4af37;
-}
-
-#orderTracking {
   background: #fff !important;
-  color: #171717 !important;
-  border: 1px solid #e5e0d5 !important;
+  color: #333 !important;
 }
 
-#orderTracking h2 {
-  color: #b99746 !important;
-}
-
-@media (min-width: 601px) and (max-width: 999px) {
-  .grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 600px) {
-  header {
-    padding: 16px 8px;
+@media (max-width: 700px) {
+  .grid,
+  #productList {
+    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
+    gap: 10px !important;
   }
 
   header h1 {
-    font-size: 25px;
-    letter-spacing: 3px;
+    font-size: 23px;
+  }
+
+  body > section:nth-of-type(2) {
+    padding: 45px 15px !important;
   }
 
   nav {
-    gap: 13px;
-    padding: 13px 5px;
-  }
-
-  nav a {
-    font-size: 10px;
-  }
-
-  .hero {
-    min-height: 300px;
-    padding: 30px 12px;
-  }
-
-  .products {
-    padding: 25px 9px;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
-
-  .product {
-    padding: 7px;
-  }
-
-  .product img {
-    height: 175px;
-  }
-
-  .product h3 {
-    font-size: 13px;
-  }
-
-  .product p {
-    font-size: 12px;
-  }
-
-  .product button {
-    font-size: 11px;
-    padding: 10px 3px;
-  }
-
-  #admin, #adminPanel {
-    margin: 20px 8px;
-    padding: 15px 9px;
+    gap: 15px;
   }
 }
+
+@media (min-width: 701px) and (max-width: 950px) {
+  .grid,
+  #productList {
+    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  }
+}
+
+
+
 
 
 </style>
