@@ -290,6 +290,15 @@ style="width:100%;padding:15px;border-radius:8px;border:1px solid #b99746;backgr
   <h3>SİPARİŞ BİLGİLERİ</h3>
 
 <input id="customerName" placeholder="Adınız Soyadınız">
+<input
+  type="text"
+  id="website"
+  name="website"
+  autocomplete="off"
+  tabindex="-1"
+  aria-hidden="true"
+  style="position:absolute;left:-9999px;"
+>
 <input id="customerPhone" type="tel" placeholder="Telefon Numaranız">
   <input id="customerEmail" type="email" placeholder="E-posta Adresiniz" required>
 <textarea id="customerAddress" placeholder="Teslimat Adresiniz"></textarea>
@@ -779,7 +788,12 @@ const phone=document.getElementById("customerPhone").value.trim();
 const email=document.getElementById("customerEmail").value.trim();
 const address=document.getElementById("customerAddress").value.trim();
 const message=document.getElementById("orderMessage");
+const website=document.getElementById("website").value.trim();
 
+if(website){
+  message.textContent="Sipariş doğrulanamadı.";
+  return;
+}
 if(!name||!phone||!address||!email){
 message.textContent="Lütfen tüm bilgileri doldurun.";
 return;
