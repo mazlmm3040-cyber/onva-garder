@@ -888,8 +888,29 @@ async function loadOrders(){
       alert("Sipariş güncellendi!");
       loadOrders();
     };
+const remove=document.createElement("button");
+remove.textContent="SİPARİŞİ SİL";
+remove.style.cssText="width:100%;padding:14px;background:#8b1e1e;color:white;font-weight:bold;margin-top:10px;";
 
-    card.append(title,info,products,statusTitle,status,companyTitle,company,numberTitle,number,save);
+remove.onclick=async()=>{
+  const approved=confirm("Bu siparişi kalıcı olarak silmek istediğine emin misin? Sipariş numarası: "+order.id);
+  if(!approved)return;
+
+  const {error}=await db
+    .from("orders")
+    .delete()
+    .eq("id",order.id);
+
+  if(error){
+    alert("Silme hatası: "+error.message);
+    return;
+  }
+
+  alert("Sipariş silindi.");
+  loadOrders();
+};
+
+   card.append(title,info,products,statusTitle,status,companyTitle,company,numberTitle,number,save,remove); 
     area.appendChild(card);
   });
     }
