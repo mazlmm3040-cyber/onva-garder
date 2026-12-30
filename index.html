@@ -330,7 +330,31 @@ nav {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
+/* ONVA GARDER - MASAUSTU GORUNUMU */
 
+@media (max-width: 700px) {
+  body {
+    min-width: 700px !important;
+    zoom: 0.55;
+  }
+
+  #productList {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+
+  header {
+    padding: 25px !important;
+  }
+
+  header h1 {
+    font-size: 32px !important;
+  }
+
+  nav {
+    flex-wrap: nowrap !important;
+  }
+}
 </style>
 </head>
 <body>
