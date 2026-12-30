@@ -306,6 +306,9 @@ style="width:100%;padding:15px;border-radius:8px;border:1px solid #b99746;backgr
 <button onclick="adminLogin()">GİRİŞ YAP</button>
 <p id="adminMessage"></p>
 <div id="adminPanel" style="display:none">
+<button onclick="adminLogout()" style="background:#b99746;color:black;padding:12px 25px;margin:15px;">
+YÖNETİCİ ÇIKIŞI
+</button>
 <h2>ÜRÜN EKLE</h2>
 <input id="productName" placeholder="Ürün adı">
 <input id="productPrice" type="number" placeholder="Fiyat">
@@ -1011,6 +1014,23 @@ urun.style.display=metin.includes(kelime)?"":"none";
 });
 
 });
+async function adminLogout(){
+
+const {error}=await db.auth.signOut();
+
+if(error){
+alert("Çıkış yapılamadı: "+error.message);
+return;
+}
+
+document.getElementById("adminPanel").style.display="none";
+document.getElementById("adminMessage").textContent="Yönetici çıkışı yapıldı.";
+document.getElementById("adminEmail").value="";
+document.getElementById("adminPassword").value="";
+
+alert("Güvenli çıkış yapıldı.");
+
+}
 </script>
 </body>
 </html>
