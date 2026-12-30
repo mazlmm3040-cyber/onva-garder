@@ -336,19 +336,34 @@ const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let cart=[];
 
 function showCart(){
-document.getElementById("count").textContent=cart.length;
-const area=document.getElementById("cartItems");
-area.innerHTML="";
-if(cart.length===0){area.textContent="Sepetin boş.";return;}
-cart.forEach((p,i)=>{
-const row=document.createElement("p");
-row.textContent=p.name+" - "+p.price+" TL ";
-const btn=document.createElement("button");
-btn.textContent="ÇIKAR";
-btn.onclick=()=>{cart.splice(i,1);showCart();};
-row.appendChild(btn);
-area.appendChild(row);
-});
+  document.getElementById("count").textContent=cart.length;
+
+  const area=document.getElementById("cartItems");
+  area.innerHTML="";
+  area.style.color="#ffffff";
+
+  if(cart.length===0){
+    area.textContent="Sepetin boş.";
+    return;
+  }
+
+  cart.forEach((p,i)=>{
+    const row=document.createElement("p");
+    row.textContent=p.name+" - "+p.price+" TL ";
+    row.style.cssText="color:white;background:#222;padding:18px;margin:10px 0;border:1px solid #d4af37;border-radius:10px;font-size:17px;";
+
+    const btn=document.createElement("button");
+    btn.textContent="ÇIKAR";
+    btn.style.cssText="background:#d4af37;color:black;padding:12px;font-weight:bold;border:0;border-radius:6px;";
+
+    btn.onclick=()=>{
+      cart.splice(i,1);
+      showCart();
+    };
+
+    row.appendChild(btn);
+    area.appendChild(row);
+  });
 }
 
 function addCart(name,price){
