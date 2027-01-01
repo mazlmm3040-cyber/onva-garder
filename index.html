@@ -469,18 +469,49 @@ let products=[],cart=[],favorites=[],activeCategory='TÜMÜ',currentUser=null;
 const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL';
 
-function go(view){
+function showView(view){
  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
- const target=$('view-'+view);
+
+ const target=$(view+'View');
  if(target)target.classList.add('active');
- document.querySelectorAll('.bottomnav button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
+
  window.scrollTo({top:0,behavior:'smooth'});
+
  if(view==='cart')renderCart();
  if(view==='favorites')renderFavorites();
+
  if(view==='admin'&&!currentUser){
   $('adminPanel').classList.add('hidden');
-  $('adminLoginBox').classList.remove('hidden');
+  $('adminLogin').classList.remove('hidden');
  }
+}
+
+function go(view){
+ showView(view);
+}
+
+function chooseCategory(cat){
+ activeCategory=cat;
+ showView('home');
+
+ document.querySelectorAll('.categories button').forEach(x=>{
+  x.classList.toggle('active',x.textContent.trim()===cat);
+ });
+
+ $('productsSection').scrollIntoView({behavior:'smooth'});
+ renderProducts();
+}
+
+function setCategory(cat,button){
+ activeCategory=cat==='TÜM ÜRÜNLER'?'TÜMÜ':cat;
+
+ document.querySelectorAll('.categories button').forEach(x=>{
+  x.classList.remove('active');
+ });
+ button.classList.add('active');
+
+ $('productsSection').scrollIntoView({behavior:'smooth'});
+ renderProducts();
 }
 
 function setCategory(cat){
