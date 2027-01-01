@@ -1,1334 +1,1014 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ONVA GARDER</title>
+<meta name="theme-color" content="#f8f6f1">
+<title>ONVA GARDER | Premium Streetwear</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-
-
-
-* {
-  box-sizing: border-box;
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;
+ background:#f8f6f1;
+ color:#222;
+ font-family:Arial,sans-serif;
+ padding-bottom:75px
 }
-
-html {
-  scroll-behavior: smooth;
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+:root{
+ --gold:#a98537;
+ --cream:#f8f6f1;
+ --black:#191816;
+ --line:#e8e1d5;
+ --white:#fff
 }
-
-body {
-  margin: 0 !important;
-  background: #f7f5ef !important;
-  color: #24221e !important;
-  font-family: Arial, sans-serif;
+.topbar{
+ background:var(--black);
+ color:#fff;
+ text-align:center;
+ padding:9px;
+ font-size:11px;
+ letter-spacing:2px
 }
-
-header {
-  background: #fff !important;
-  color: #222 !important;
-  padding: 22px 15px !important;
-  text-align: center;
-  border-bottom: 1px solid #e8dfce;
+.header{
+ position:sticky;
+ top:0;
+ z-index:50;
+ background:#fff;
+ border-bottom:1px solid var(--line);
+ padding:13px 4%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between
 }
-
-header h1 {
-  color: #a98537 !important;
-  letter-spacing: 5px;
-  margin: 0;
-  font-size: 27px;
+.brand{text-align:center;flex:1}
+.brand h1{
+ margin:0;
+ color:var(--gold);
+ font-size:23px;
+ letter-spacing:4px
 }
-
-header p {
-  color: #777 !important;
-  letter-spacing: 3px;
-  font-size: 11px;
+.brand span{
+ font-size:9px;
+ letter-spacing:3px
 }
-
-body > section {
-  color: #24221e !important;
+.iconbtn{
+ background:#f5f2eb;
+ border:1px solid var(--line);
+ border-radius:50%;
+ width:40px;
+ height:40px;
+ font-size:18px;
+ position:relative
 }
-
-body > section:nth-of-type(1) {
-  background: #f7f5ef !important;
+.count{
+ position:absolute;
+ top:-5px;
+ right:-5px;
+ background:var(--gold);
+ color:white;
+ border-radius:50%;
+ min-width:17px;
+ height:17px;
+ font-size:10px;
+ display:grid;
+ place-items:center
 }
-
-body > section:nth-of-type(1) input {
-  background: #fff !important;
-  color: #222 !important;
-  border: 1px solid #dfd3bb !important;
-  border-radius: 25px !important;
+.search-wrap{padding:12px 4%;background:white}
+.search{
+ max-width:750px;
+ margin:auto;
+ display:flex;
+ border:1px solid var(--line);
+ border-radius:25px;
+ overflow:hidden;
+ background:#f7f5f0
 }
-
-body > section:nth-of-type(1) > div > div {
-  scrollbar-width: none;
+.search input{
+ flex:1;
+ min-width:0;
+ border:0;
+ outline:0;
+ background:transparent;
+ padding:13px
 }
-
-body > section:nth-of-type(1) button {
-  background: #fff !important;
-  color: #29251e !important;
-  border: 1px solid #d5bd89 !important;
-  border-radius: 25px !important;
-  padding: 11px 20px !important;
-  white-space: nowrap;
+.search button{
+ background:var(--gold);
+ color:white;
+ padding:0 20px
 }
-
-body > section:nth-of-type(2) {
-  background: linear-gradient(120deg,#f1eadc,#fff,#e9dfcc) !important;
-  color: #222 !important;
-  padding: 65px 20px !important;
+.categories{
+ display:flex;
+ gap:20px;
+ overflow-x:auto;
+ padding:14px 4%;
+ background:white;
+ scrollbar-width:none
 }
-
-body > section:nth-of-type(2) h2 {
-  color: #9a752e !important;
-  font-size: clamp(27px, 6vw, 44px) !important;
+.categories button{
+ flex-shrink:0;
+ background:none;
+ padding:8px 3px;
+ color:#333;
+ font-size:12px;
+ font-weight:bold;
+ border-bottom:2px solid transparent
 }
-
-body > section:nth-of-type(2) p {
-  color: #514b40 !important;
+.categories button.active{
+ color:var(--gold);
+ border-color:var(--gold)
 }
-
-body > section:nth-of-type(3),
-body > section:nth-of-type(4),
-body > section:nth-of-type(5) {
-  background: #fff !important;
-  color: #222 !important;
-  border-color: #e5dac5 !important;
+.hero{
+ margin:16px auto 0;
+ max-width:1300px;
+ min-height:290px;
+ background:linear-gradient(120deg,#e9dfcd,#faf8f3,#e6d8c1);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:35px 15px
 }
-
-body > section:nth-of-type(3) p,
-body > section:nth-of-type(4) p,
-body > section:nth-of-type(5) p {
-  color: #68645d !important;
+.hero small{
+ color:var(--gold);
+ letter-spacing:4px;
+ font-weight:bold
 }
-
-body > section:nth-of-type(3) > div > div,
-body > section:nth-of-type(4) > div > div {
-  background: #faf8f3 !important;
-  color: #222 !important;
-  border: 1px solid #e5dac5 !important;
-  border-radius: 14px;
+.hero h2{
+ font-size:clamp(32px,7vw,60px);
+ margin:15px 0;
+ letter-spacing:3px
 }
-
-nav {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 25px;
-  padding: 16px;
-  background: #fff !important;
-  border-top: 1px solid #eee5d6;
-  border-bottom: 1px solid #eee5d6;
+.hero p{color:#625b50;letter-spacing:2px}
+.primary{
+ background:var(--gold);
+ color:white;
+ padding:13px 22px;
+ border-radius:4px;
+ font-weight:bold
 }
-
-nav a {
-  color: #29251e !important;
-  text-decoration: none;
-  font-weight: bold;
-  font-size: 13px;
+.section{
+ max-width:1250px;
+ margin:auto;
+ padding:32px 4%
 }
-
-.products,
-.cart {
-  background: #f7f5ef !important;
-  color: #222 !important;
-  padding: 30px 15px !important;
+.section-head{text-align:center;margin-bottom:22px}
+.section-head h2{
+ font-size:24px;
+ letter-spacing:2px
 }
-
-.products h2,
-.cart h2 {
-  color: #28241e !important;
-  text-align: center;
+.eyebrow{
+ color:var(--gold);
+ font-size:11px;
+ letter-spacing:4px
 }
-
-.grid,
-#productList {
-  display: grid !important;
-  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
-  gap: 16px !important;
-  max-width: 1200px;
-  margin: 20px auto;
+.muted{color:#777;font-size:13px}
+.cattiles{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:10px
 }
-
-#productList > div {
-  background: #fff !important;
-  color: #222 !important;
-  border: 1px solid #eee7da !important;
-  border-radius: 13px !important;
-  overflow: hidden;
-  padding: 10px;
+.cat-tile{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:9px;
+ padding:17px 5px;
+ text-align:center
 }
-
-#productList img {
-  max-width: 100%;
-  height: auto;
-  object-fit: cover;
-  border-radius: 9px;
+.cat-tile span{font-size:25px}
+.cat-tile b{
+ display:block;
+ font-size:12px;
+ margin-top:8px
 }
-
-button {
-  cursor: pointer;
-  background: #a98537 !important;
-  color: #fff !important;
-  border: 1px solid #a98537 !important;
-  border-radius: 8px;
-  padding: 11px 16px;
+.product-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:12px
 }
-
-input,
-textarea,
-select {
-  max-width: 100%;
+.product{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:8px;
+ overflow:hidden
 }
-
-input,
-textarea,
-select {
-  background: #fff !important;
-  color: #222 !important;
-  border: 1px solid #ded5c5 !important;
-  border-radius: 8px;
-  padding: 11px;
+.product-photo{
+ width:100%;
+ height:190px;
+ object-fit:cover;
+ background:#eee
 }
-
-footer {
-  background: #fff !important;
-  color: #333 !important;
+.product-info{padding:11px}
+.product-name{font-size:13px;font-weight:bold}
+.price{color:var(--gold);font-size:18px;font-weight:bold}
+.sizes{font-size:11px;color:#777;margin:7px 0}
+.product-actions{display:flex;gap:6px}
+.product-actions button{
+ flex:1;
+ padding:10px 4px;
+ font-size:10px;
+ border-radius:4px
 }
-
-@media (max-width: 700px) {
-  .grid,
-  #productList {
-    grid-template-columns: repeat(2,minmax(0,1fr)) !important;
-    gap: 10px !important;
-  }
-
-  header h1 {
-    font-size: 23px;
-  }
-
-  body > section:nth-of-type(2) {
-    padding: 45px 15px !important;
-  }
-
-  nav {
-    gap: 15px;
-  }
+.solid{background:var(--gold);color:white}
+.outline{background:white;border:1px solid var(--gold);color:var(--gold)}
+.hidden{display:none!important}
+.view{display:none}
+.view.active{display:block}
+.empty{
+ background:white;
+ border:1px dashed var(--line);
+ padding:30px;
+ text-align:center;
+ color:#777
 }
-
-@media (min-width: 701px) and (max-width: 950px) {
-  .grid,
-  #productList {
-    grid-template-columns: repeat(3,minmax(0,1fr)) !important;
-  }
+.panel{
+ background:white;
+ border:1px solid var(--line);
+ border-radius:9px;
+ padding:16px;
+ margin:12px 0
 }
-
-
-
-
-/* ONVA GARDER - BÜYÜK ÜRÜN TASARIMI */
-
-#productList {
-  gap: 18px !important;
+.field{
+ width:100%;
+ padding:12px;
+ border:1px solid #ddd5c7;
+ border-radius:6px;
+ margin:5px 0;
+ background:white
 }
-
-#productList > div {
-  padding: 14px !important;
-  border-radius: 16px !important;
+.formgrid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px
 }
-
-#productList img {
-  width: 100% !important;
-  height: 260px !important;
-  object-fit: cover !important;
+.full{grid-column:1/-1}
+.bottomnav{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ z-index:80;
+ background:white;
+ border-top:1px solid var(--line);
+ display:grid;
+ grid-template-columns:repeat(5,1fr);
+ padding:8px 2%
 }
-
-#productList h3 {
-  font-size: 18px !important;
-  font-weight: 700 !important;
+.bottomnav button{
+ background:none;
+ color:#777;
+ font-size:10px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ gap:4px
 }
-
-#productList p {
-  font-size: 16px !important;
-  line-height: 1.6 !important;
+.bottomnav button span{font-size:19px}
+.bottomnav button.active{color:var(--gold)}
+.footer{
+ background:white;
+ text-align:center;
+ padding:25px 15px;
+ color:#777;
+ font-size:12px;
+ line-height:1.8
 }
-
-#productList button {
-  font-size: 15px !important;
-  padding: 13px !important;
+.admin-wrap{
+ background:#191816;
+ color:white;
+ padding:18px;
+ border-radius:10px
 }
-
-.products h2 {
-  font-size: 30px !important;
-  letter-spacing: 2px;
+.admin-wrap h2,.admin-wrap h3{color:#d5b66e}
+.admin-card{
+ background:#292721;
+ border:1px solid #68552f;
+ padding:13px;
+ border-radius:8px;
+ margin:10px 0
 }
-
-@media(max-width:700px) {
-  #productList {
-    gap: 12px !important;
-  }
-
-  #productList > div {
-    padding: 11px !important;
-  }
-
-  #productList img {
-    height: 230px !important;
-  }
-
-  #productList h3 {
-    font-size: 17px !important;
-  }
-
-  #productList p {
-    font-size: 15px !important;
-  }
+.notice{
+ background:#f4efe4;
+ padding:12px;
+ border-radius:6px;
+ color:#594a2b;
+ font-size:13px
 }
-
-/* ONVA GARDER TAM GENİŞLİK TASARIMI */
-
-html, body {
-  width: 100% !important;
-  max-width: none !important;
-  overflow-x: hidden;
+@media(min-width:700px){
+ .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .product-photo{height:250px}
 }
-
-body {
-  margin: 0 !important;
-}
-
-header,
-body > section,
-.products,
-.cart,
-nav {
-  width: 100% !important;
-  max-width: none !important;
-}
-
-.products,
-.cart {
-  padding-left: 18px !important;
-  padding-right: 18px !important;
-}
-
-#productList {
-  width: 100% !important;
-  max-width: none !important;
-  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-  gap: 18px !important;
-}
-
-@media (min-width: 700px) {
-  #productList {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-  }
-}
-
-@media (min-width: 1100px) {
-  #productList {
-    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  }
-}
-/* ONVA GARDER - MASAUSTU GORUNUMU */
-
-@media (max-width: 700px) {
-  body {
-    min-width: 700px !important;
-    zoom: 0.55;
-  }
-
-  #productList {
-    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-    gap: 18px !important;
-  }
-
-  header {
-    padding: 25px !important;
-  }
-
-  header h1 {
-    font-size: 32px !important;
-  }
-
-  nav {
-    flex-wrap: nowrap !important;
-  }
-}
-/* ONVA GARDER PREMIUM KAMPANYA ALANI */
-
-.hero {
-  width: 100% !important;
-  min-height: 380px !important;
-  padding: 75px 35px !important;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  background: linear-gradient(120deg,#eee5d5,#faf8f2,#e8ddc8) !important;
-  border-top: 1px solid #dfd0b2;
-  border-bottom: 1px solid #dfd0b2;
-}
-
-.hero h2 {
-  color: #96712e !important;
-  font-size: 48px !important;
-  letter-spacing: 4px;
-  font-weight: 800;
-}
-
-.hero p {
-  color: #38342d !important;
-  font-size: 21px !important;
-}
-
-.hero button {
-  background: #a98537 !important;
-  color: white !important;
-  padding: 17px 35px !important;
-  border-radius: 5px !important;
-  font-size: 16px !important;
-  letter-spacing: 1px;
-}
-
-@media(max-width:700px) {
-  .hero {
-    min-height: 320px !important;
-  }
-
-  .hero h2 {
-    font-size: 38px !important;
-  }
-}
-/* ONVA GARDER - AÇIK RENKLİ BÖLÜMLER */
-
-body > section:not(.hero):not(.products):not(.cart) {
-  background:#f7f5ef!important;
-  color:#24221e!important;
-}
-
-body > section:not(.hero):not(.products):not(.cart) h1,
-body > section:not(.hero):not(.products):not(.cart) h2,
-body > section:not(.hero):not(.products):not(.cart) h3,
-body > section:not(.hero):not(.products):not(.cart) p,
-body > section:not(.hero):not(.products):not(.cart) label {
-  color:#29251f!important;
-}
-
-body > section:not(.hero):not(.products):not(.cart) input,
-body > section:not(.hero):not(.products):not(.cart) textarea {
-  background:#fff!important;
-  color:#222!important;
-  border:1px solid #d8c9ad!important;
-}
-
-footer {
-  background:#fff!important;
-  color:#29251f!important;
-  border-top:1px solid #e5dac5;
-}
-
-footer h2, footer h3, footer p, footer a {
-  color:#29251f!important;
-  }
 </style>
 </head>
 <body>
-<header>
-<h1>ONVA GARDER</h1>
-<p>PREMIUM STREETWEAR</p>
+
+<div class="topbar">ONVA GARDER • TÜRKİYE GENELİNE GÖNDERİM</div>
+
+<header class="header">
+  <button class="iconbtn" onclick="showView('home')">⌂</button>
+  <div class="brand">
+    <h1>ONVA GARDER</h1>
+    <span>PREMIUM STREETWEAR</span>
+  </div>
+  <div>
+    <button class="iconbtn" onclick="showView('favorites')">♡</button>
+    <button class="iconbtn" onclick="showView('cart')">
+      🛍<span class="count" id="cartCount">0</span>
+    </button>
+  </div>
 </header>
-<section style="padding:15px;background:#101010;border-bottom:1px solid #b99746;">
 
-<div style="max-width:1100px;margin:auto;">
-
-<input oninput="searchProducts()"
-type="search"
-id="urunArama"
-placeholder="ONVA GARDER'da ürün ara..."
-style="width:100%;padding:15px;border-radius:8px;border:1px solid #b99746;background:#222;color:white;font-size:15px;">
-
-<div style="display:flex;gap:10px;overflow-x:auto;padding:15px 0;">
-
-<button onclick="document.getElementById('koleksiyon').scrollIntoView()">TÜM ÜRÜNLER</button>
-
-<button onclick="document.getElementById('koleksiyon').scrollIntoView()">POLO</button>
-
-<button onclick="document.getElementById('koleksiyon').scrollIntoView()">TİŞÖRT</button>
-
-<button onclick="document.getElementById('koleksiyon').scrollIntoView()">ŞAPKA</button>
-
-<button onclick="document.getElementById('koleksiyon').scrollIntoView()">ŞORT</button>
-
+<div class="search-wrap">
+  <div class="search">
+    <input id="searchInput" placeholder="Ürün ara..." oninput="renderProducts()">
+    <button onclick="renderProducts()">ARA</button>
+  </div>
 </div>
-</div>
-<section style="width:100%;padding:65px 25px;background:#eee9df;text-align:center;border-bottom:1px solid #dfd4c1;">
 
-  <p style="color:#987638;letter-spacing:5px;font-size:14px;font-weight:bold;">
-    ONVA GARDER
-  </p>
+<nav class="categories">
+  <button class="active" onclick="setCategory('TÜM ÜRÜNLER',this)">TÜM ÜRÜNLER</button>
+  <button onclick="setCategory('POLO',this)">POLO</button>
+  <button onclick="setCategory('TİŞÖRT',this)">TİŞÖRT</button>
+  <button onclick="setCategory('ŞAPKA',this)">ŞAPKA</button>
+  <button onclick="setCategory('ŞORT',this)">ŞORT</button>
+  <button onclick="setCategory('DİĞER',this)">DİĞER</button>
+</nav>
 
-  <h2 style="font-size:clamp(32px,5vw,58px);color:#24221e;letter-spacing:3px;margin:18px 0;">
-    YENİ SEZON
-  </h2>
+<main>
 
-  <p style="font-size:20px;color:#514b40;letter-spacing:2px;">
-    TARZINI ORTAYA ÇIKAR.
-  </p>
+<section id="homeView" class="view active">
 
-  <div style="width:65px;height:2px;background:#b49455;margin:25px auto;"></div>
+  <div class="hero">
+    <div>
+      <small>ONVA GARDER • YENİ SEZON</small>
+      <h2>TARZINI ORTAYA ÇIKAR.</h2>
+      <p>GÜNLÜK STİLİNDE PREMIUM DOKUNUŞ</p>
+      <button class="primary" onclick="document.getElementById('productsSection').scrollIntoView()">KOLEKSİYONU KEŞFET</button>
+    </div>
+  </div>
 
-  <h3 style="font-size:23px;color:#8c6c34;">
-    SEÇİLİ ÜRÜNLERDE %15 İNDİRİM
-  </h3>
+  <section class="section">
+    <div class="section-head">
+      <span class="eyebrow">ONVA GARDER</span>
+      <h2>KOLEKSİYONLARIMIZ</h2>
+      <p class="muted">Tarzına uygun parçayı keşfet.</p>
+    </div>
 
-  <p style="color:#686158;font-size:15px;">
-    Yeni koleksiyonu keşfet.
-  </p>
+    <div class="cattiles">
+      <button class="cat-tile" onclick="chooseCategory('POLO')">
+        <span>👕</span><b>POLO</b>
+      </button>
+      <button class="cat-tile" onclick="chooseCategory('TİŞÖRT')">
+        <span>👔</span><b>TİŞÖRT</b>
+      </button>
+      <button class="cat-tile" onclick="chooseCategory('ŞAPKA')">
+        <span>🧢</span><b>ŞAPKA</b>
+      </button>
+      <button class="cat-tile" onclick="chooseCategory('ŞORT')">
+        <span>🩳</span><b>ŞORT</b>
+      </button>
+    </div>
+  </section>
 
-  <button onclick="document.getElementById('koleksiyon').scrollIntoView({behavior:'smooth'})"
-  style="background:#25231f;color:white;padding:15px 35px;border:0;margin-top:15px;letter-spacing:2px;">
-    KOLEKSİYONU KEŞFET
-  </button>
-
+  <section class="section" id="productsSection">
+    <div class="section-head">
+      <span class="eyebrow">ONVA GARDER</span>
+      <h2>ÖNE ÇIKAN ÜRÜNLER</h2>
+      <p class="muted">Yeni koleksiyonu şimdi keşfet.</p>
+    </div>
+    <div id="productList" class="product-grid">
+      <div class="empty">Ürünler yükleniyor...</div>
+    </div>
+  </section>
 </section>
 
-
-<section style="padding:35px 18px;background:#f7f5ef;text-align:center;border-bottom:1px solid #e5dac5;">
-
-  <p style="color:#a98537;letter-spacing:4px;font-size:12px;font-weight:bold;">
-    ONVA GARDER
-  </p>
-
-  <h2 style="color:#24221e;letter-spacing:3px;font-size:26px;">
-    KOLEKSİYONLARIMIZ
-  </h2>
-
-  <p style="color:#77736b;font-size:14px;">
-    Tarzına uygun koleksiyonu keşfet.
-  </p>
-
-  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:950px;margin:25px auto;">
-
-    <div onclick="document.getElementById('koleksiyon').scrollIntoView({behavior:'smooth'})" style="background:#fff;border:1px solid #e5dac5;border-radius:12px;padding:20px 5px;cursor:pointer;">
-      <div style="font-size:27px;">👕</div>
-      <h3 style="color:#24221e;font-size:14px;">POLO</h3>
-      <p style="color:#777;font-size:11px;">Premium stil</p>
-    </div>
-
-    <div onclick="document.getElementById('koleksiyon').scrollIntoView({behavior:'smooth'})" style="background:#fff;border:1px solid #e5dac5;border-radius:12px;padding:20px 5px;cursor:pointer;">
-      <div style="font-size:27px;">👔</div>
-      <h3 style="color:#24221e;font-size:14px;">TİŞÖRT</h3>
-      <p style="color:#777;font-size:11px;">Günlük tarz</p>
-    </div>
-
-    <div onclick="document.getElementById('koleksiyon').scrollIntoView({behavior:'smooth'})" style="background:#fff;border:1px solid #e5dac5;border-radius:12px;padding:20px 5px;cursor:pointer;">
-      <div style="font-size:27px;">🧢</div>
-      <h3 style="color:#24221e;font-size:14px;">ŞAPKA</h3>
-      <p style="color:#777;font-size:11px;">Tarzını tamamla</p>
-    </div>
-
-    <div onclick="document.getElementById('koleksiyon').scrollIntoView({behavior:'smooth'})" style="background:#fff;border:1px solid #e5dac5;border-radius:12px;padding:20px 5px;cursor:pointer;">
-      <div style="font-size:27px;">🩳</div>
-      <h3 style="color:#24221e;font-size:14px;">ŞORT</h3>
-      <p style="color:#777;font-size:11px;">Rahat ve şık</p>
-    </div>
-
+<section id="cartView" class="view section">
+  <div class="section-head">
+    <h2>SEPETİM</h2>
+  </div>
+  <div class="panel">
+    <div id="cartItems"></div>
+    <div class="total" id="cartTotal">Toplam: 0 TL</div>
+    <button class="primary" onclick="showView('checkout')">SİPARİŞİ TAMAMLA</button>
   </div>
 </section>
 
+<section id="checkoutView" class="view section">
+  <div class="section-head"><h2>GÜVENLİ SİPARİŞ</h2></div>
+  <div class="panel">
+    <p class="muted">TESLİMAT BİLGİLERİ</p>
+    <form id="orderForm" onsubmit="submitOrder(event)">
+      <input class="field" id="customerName" placeholder="Adınız Soyadınız" required>
+      <input class="field" id="customerPhone" placeholder="Telefon Numaranız" required>
+      <input class="field" id="customerEmail" type="email" placeholder="E-posta adresiniz" required>
+      <textarea class="field" id="customerAddress" placeholder="Teslimat Adresiniz" required></textarea>
+      <button class="primary" type="submit">SİPARİŞİ GÖNDER</button>
+    </form>
+    <p class="notice">Siparişiniz mağazaya iletilir. Ödeme yöntemi ve sipariş onayı mağaza tarafından ayrıca bildirilecektir.</p>
+  </div>
 </section>
-<section id="admin">
-<h2>YÖNETİCİ GİRİŞİ</h2>
-<input id="adminEmail" type="email" placeholder="E-posta">
-<input id="adminPassword" type="password" placeholder="Şifre">
-<br>
-<button onclick="adminLogin()">GİRİŞ YAP</button>
-<p id="adminMessage"></p>
-<div id="adminPanel" style="display:none">
-<button onclick="adminLogout()" style="background:#b99746;color:black;padding:12px 25px;margin:15px;">
-YÖNETİCİ ÇIKIŞI
-</button>
-<h2>ÜRÜN EKLE</h2>
-<input id="productName" placeholder="Ürün adı">
-<input id="productPrice" type="number" placeholder="Fiyat">
-<input id="productSize" placeholder="Bedenler: S,M,L,XL">
-<input id="productDescription" placeholder="Ürün açıklaması">
-<input id="productImages" type="file" accept="image/*" multiple>
-<br>
-<button onclick="addProduct()">ÜRÜNÜ KAYDET</button>
-<hr>
-<h2>ÜRÜNLERİMİ DÜZENLE</h2>
-<button onclick="loadAdminProducts()">ÜRÜNLERİMİ GÖSTER</button>
-<div id="adminProducts"></div>
-  <hr>
-<h2>SİPARİŞLERİM</h2>
-<button onclick="loadOrders()">SİPARİŞLERİ GÖSTER</button>
-<div id="ordersList">Henüz siparişler yüklenmedi.</div>
-</div>
+
+<section id="favoritesView" class="view section">
+  <div class="section-head"><h2>FAVORİLERİM</h2></div>
+  <div id="favoriteItems" class="product-grid"></div>
 </section>
-<footer>© 2026 ONVA GARDER</footer>
+
+<section id="ordersView" class="view section">
+  <div class="section-head"><h2>SİPARİŞLERİM</h2></div>
+  <div class="panel">
+    <p class="muted">Sipariş numarası ve telefonunla sipariş durumunu sorgula.</p>
+    <input class="field" id="trackOrderId" placeholder="Sipariş numarası">
+    <input class="field" id="trackPhone" placeholder="Telefon numarası">
+    <button class="primary" onclick="trackOrder()">SİPARİŞİMİ SORGULA</button>
+    <div id="trackingResult"></div>
+  </div>
+</section>
+
+<section id="adminView" class="view section">
+  <div class="admin-wrap">
+    <h2>MAĞAZA YÖNETİMİ</h2>
+    <div class="admin-login" id="adminLogin">
+      <h3>YÖNETİCİ PANELİ</h3>
+      <input class="field" id="adminEmail" type="email" placeholder="Yönetici e-postası">
+      <input class="field" id="adminPassword" type="password" placeholder="Şifre">
+      <button class="primary" onclick="adminSignIn()">GİRİŞ YAP</button>
+      <p id="adminMessage"></p>
+    </div>
+    <div id="adminPanel" class="hidden">
+      <button class="smallbtn" onclick="adminSignOut()">ÇIKIŞ YAP</button>
+      <h3>ÜRÜN EKLE</h3>
+      <input class="field" id="newProductName" placeholder="Ürün adı">
+      <input class="field" id="newProductPrice" type="number" placeholder="Fiyat">
+      <input class="field" id="newProductCategory" placeholder="Kategori: POLO, ŞAPKA, ŞORT...">
+      <input class="field" id="newProductSizes" placeholder="Bedenler: S,M,L,XL">
+      <textarea class="field" id="newProductDescription" placeholder="Ürün açıklaması"></textarea>
+      <input class="field" id="newProductImage" type="file" accept="image/*">
+      <button class="primary" onclick="saveProduct()">ÜRÜNÜ KAYDET</button>
+      <h3>ÜRÜNLERİMİ DÜZENLE</h3>
+      <button class="primary" onclick="loadAdminProducts()">ÜRÜNLERİ GÖSTER</button>
+      <div id="adminProducts"></div>
+      <h3>SİPARİŞLERİM</h3>
+      <button class="primary" onclick="loadOrders()">SİPARİŞLERİ GÖSTER</button>
+      <div id="adminOrders"></div>
+    </div>
+  </div>
+</section>
+
+</main>
 <script>
-const SUPABASE_URL = "https://shuofeqqgzijuykpadkl.supabase.co";
-const SUPABASE_KEY = "sb_publishable_s5BdAffa3GUDHxDYW7DBRg_2Yb23zsq";
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL='https://shuofeqqgzijuykpadkl.supabase.co';
+const SUPABASE_KEY='sb_publishable_s5BdAffa3GUDHxDYW7DBRg_2Yb23zsq';
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let cart=[];
+let products=[],cart=[],favorites=[],activeCategory='TÜMÜ',currentUser=null;
 
-function showCart(){
-  document.getElementById("count").textContent=cart.length;
+const $=id=>document.getElementById(id);
+const money=n=>Number(n||0).toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL';
 
-  const area=document.getElementById("cartItems");
-  area.innerHTML="";
-  area.style.color="#ffffff";
-
-  if(cart.length===0){
-    area.textContent="Sepetin boş.";
-    return;
-  }
-
-  cart.forEach((p,i)=>{
-    const row=document.createElement("p");
-    row.textContent=p.name+" - "+p.price+" TL ";
-    row.style.cssText="color:white;background:#222;padding:18px;margin:10px 0;border:1px solid #d4af37;border-radius:10px;font-size:17px;";
-
-    const btn=document.createElement("button");
-    btn.textContent="ÇIKAR";
-    btn.style.cssText="background:#d4af37;color:black;padding:12px;font-weight:bold;border:0;border-radius:6px;";
-
-    btn.onclick=()=>{
-      cart.splice(i,1);
-      showCart();
-    };
-
-    row.appendChild(btn);
-    area.appendChild(row);
-  });
+function go(view){
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+ const target=$('view-'+view);
+ if(target)target.classList.add('active');
+ document.querySelectorAll('.bottomnav button').forEach(x=>x.classList.toggle('active',x.dataset.view===view));
+ window.scrollTo({top:0,behavior:'smooth'});
+ if(view==='cart')renderCart();
+ if(view==='favorites')renderFavorites();
+ if(view==='admin'&&!currentUser){
+  $('adminPanel').classList.add('hidden');
+  $('adminLoginBox').classList.remove('hidden');
+ }
 }
 
-function addCart(name,price){
-cart.push({name,price});
-showCart();
-alert("Sepete eklendi.");
+function setCategory(cat){
+ activeCategory=cat;
+ document.querySelectorAll('.categories button').forEach(x=>x.classList.toggle('active',x.dataset.cat===cat));
+ renderProducts();
+ $('collection').scrollIntoView({behavior:'smooth'});
 }
 
-function showProductDetails(p){
-const modal=document.createElement("div");
-modal.style.cssText="position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9999;display:flex;align-items:center;justify-content:center;padding:15px;";
-
-const box=document.createElement("div");
-box.style.cssText="background:white;color:#111;width:100%;max-width:450px;max-height:90vh;overflow:auto;padding:20px;";
-
-const close=document.createElement("button");
-close.textContent="KAPAT ✕";
-close.onclick=()=>modal.remove();
-
-const images=Array.isArray(p.images)&&p.images.length
-?p.images:[p.image_url];
-
-let currentIndex=0;
-
-const img=document.createElement("img");
-img.src=images[0];
-img.style.cssText="width:100%;height:350px;object-fit:contain;";
-
-const gallery=document.createElement("div");
-gallery.style.cssText="display:flex;gap:8px;overflow-x:auto;margin:12px 0;";
-
-images.forEach((url,index)=>{
-const thumb=document.createElement("img");
-thumb.src=url;
-thumb.style.cssText="width:70px;height:70px;object-fit:cover;border:2px solid #ddd;cursor:pointer;flex-shrink:0;";
-
-thumb.onclick=()=>{
-currentIndex=index;
-img.src=images[currentIndex];
-};
-
-gallery.appendChild(thumb);
-});
-
-const name=document.createElement("h2");
-name.textContent=p.name;
-
-const price=document.createElement("h3");
-price.textContent=p.price+" TL";
-
-const sizes=document.createElement("p");
-sizes.textContent="Bedenler: "+(p.sizes||"Belirtilmemiş");
-
-const description=document.createElement("p");
-description.textContent=p.description||"Ürün açıklaması bulunmuyor.";
-
-const add=document.createElement("button");
-add.textContent="SEPETE EKLE";
-add.onclick=()=>{
-addCart(p.name,p.price);
-modal.remove();
-};
-
-box.append(close,img,gallery,name,price,sizes,description,add);
-modal.appendChild(box);
-document.body.appendChild(modal);
+function productImage(p){
+ return p.image_url||(Array.isArray(p.images)&&p.images[0])||'';
 }
 
+function renderProducts(){
+ const area=$('productList');
+ if(!area)return;
+ area.innerHTML='';
+ const search=($('searchInput')?.value||'').toLocaleLowerCase('tr-TR').trim();
+ const filtered=products.filter(p=>{
+  const category=(p.category||'DİĞER').toLocaleUpperCase('tr-TR');
+  const matchesCategory=activeCategory==='TÜMÜ'||category.includes(activeCategory);
+  const matchesSearch=(p.name+' '+(p.category||'')+' '+(p.description||'')).toLocaleLowerCase('tr-TR').includes(search);
+  return matchesCategory&&matchesSearch;
+ });
+ if(!filtered.length){
+  area.innerHTML='<div class="empty" style="grid-column:1/-1">Aradığınız ürün bulunamadı.</div>';
+  return;
+ }
+ filtered.forEach(p=>area.append(renderProductCard(p)));
+}
+
+function renderProductCard(p){
+ const card=document.createElement('article');
+ card.className='product';
+ const img=document.createElement('img');
+ img.className='product-photo';
+ img.src=productImage(p);
+ img.alt=p.name||'ONVA GARDER ürün';
+ img.loading='lazy';
+
+ const info=document.createElement('div');
+ info.className='product-info';
+ const name=document.createElement('div');
+ name.className='product-name';
+ name.textContent=p.name||'Ürün';
+
+ const price=document.createElement('div');
+ price.className='price';
+ price.textContent=money(p.price);
+
+ const sizes=document.createElement('div');
+ sizes.className='sizes';
+ sizes.textContent=p.sizes?'Beden: '+p.sizes:'';
+
+ const actions=document.createElement('div');
+ actions.className='product-actions';
+
+ const detail=document.createElement('button');
+ detail.className='outline';
+ detail.textContent='İNCELE';
+ detail.onclick=()=>showProduct(p);
+
+ const add=document.createElement('button');
+ add.className='solid';
+ add.textContent='SEPETE EKLE';
+ add.onclick=()=>addCart(p);
+
+ const fav=document.createElement('button');
+ fav.className='outline';
+ fav.textContent=favorites.includes(String(p.id))?'♥':'♡';
+ fav.onclick=()=>toggleFavorite(p);
+
+ actions.append(detail,add,fav);
+ info.append(name,price,sizes,actions);
+ card.append(img,info);
+ return card;
+}
 
 async function loadProducts(){
-  const area=document.getElementById("productList");
+ const area=$('productList');
+ try{
+  const {data,error}=await db.from('products').select('*').eq('is_active',true).order('created_at',{ascending:false});
+  if(error)throw error;
+  products=data||[];
+  renderProducts();
+ }catch(e){
+  if(area)area.innerHTML='<div class="empty" style="grid-column:1/-1">Ürünler yüklenemedi: '+e.message+'</div>';
+ }
+}
 
-  const {data,error}=await db
-    .from("products")
-    .select("*")
-    .eq("is_active",true)
-    .order("created_at",{ascending:false});
+function addCart(p){
+ const existing=cart.find(x=>String(x.id)===String(p.id));
+ if(existing)existing.qty++;
+ else cart.push({...p,qty:1});
+ renderCart();
+ alert('Ürün sepete eklendi.');
+}
 
-  if(error){
-    area.textContent="Hata: "+error.message;
-    return;
-  }
+function renderCart(){
+ const area=$('cartItems');
+ if(!area)return;
+ $('cartCount').textContent=cart.reduce((s,p)=>s+p.qty,0);
+ area.innerHTML='';
+ if(!cart.length){
+  area.innerHTML='<div class="empty">Sepetiniz henüz boş.</div>';
+  $('cartTotal').textContent='0 TL';
+  return;
+ }
+ let total=0;
+ cart.forEach(p=>{
+  total+=Number(p.price)*p.qty;
+  const row=document.createElement('div');
+  row.className='cart-row';
+  const name=document.createElement('b');
+  name.textContent=p.name+' × '+p.qty;
+  const price=document.createElement('span');
+  price.textContent=money(p.price*p.qty);
+  const remove=document.createElement('button');
+  remove.className='smallbtn danger remove';
+  remove.textContent='SİL';
+  remove.onclick=()=>{
+   cart=cart.filter(x=>String(x.id)!==String(p.id));
+   renderCart();
+  };
+  row.append(name,price,remove);
+  area.append(row);
+ });
+ $('cartTotal').textContent=money(total);
+}
 
-  area.innerHTML="";
+function toggleFavorite(p){
+ const id=String(p.id);
+ favorites.includes(id)?favorites=favorites.filter(x=>x!==id):favorites.push(id);
+ renderProducts();
+ renderFavorites();
+}
 
-  data.forEach(p=>{
-    const card=document.createElement("div");
-    card.className="product";
-    card.style.cssText="background:#fff;border:1px solid #eee7dc;border-radius:12px;padding:10px;overflow:hidden;box-shadow:0 2px 8px #00000008;";
+function renderFavorites(){
+ const area=$('favoritesList');
+ if(!area)return;
+ area.innerHTML='';
+ const list=products.filter(p=>favorites.includes(String(p.id)));
+ if(!list.length){
+  area.innerHTML='<div class="empty">Henüz favori ürününüz yok.</div>';
+  return;
+ }
+ list.forEach(p=>area.append(renderProductCard(p)));
+}
 
-    const img=document.createElement("img");
-    img.src=p.image_url;
-    img.alt=p.name;
-    img.style.cssText="width:100%;height:190px;object-fit:cover;border-radius:9px;display:block;";
+function showProduct(p){
+ const modal=$('productModal');
+ const box=$('modalContent');
+ box.innerHTML='';
+ const head=document.createElement('div');
+ head.className='modal-head';
+ const title=document.createElement('h2');
+ title.textContent=p.name;
+ const close=document.createElement('button');
+ close.className='smallbtn';
+ close.textContent='Kapat ✕';
+ close.onclick=closeProductModal;
+ head.append(title,close);
 
-    const title=document.createElement("h3");
-    title.textContent=p.name;
-    title.style.cssText="color:#24221e;font-size:15px;margin:12px 0 6px;";
+ const img=document.createElement('img');
+ const urls=Array.isArray(p.images)&&p.images.length?p.images:[productImage(p)];
+ img.src=urls[0]||'';
 
-    const price=document.createElement("p");
-    price.textContent=p.price+" TL";
-    price.style.cssText="color:#a98537;font-size:19px;font-weight:bold;margin:8px 0;";
+ const price=document.createElement('h3');
+ price.style.color='var(--gold)';
+ price.textContent=money(p.price);
 
-    const sizes=document.createElement("p");
-    sizes.textContent="Bedenler: "+(p.sizes||"Belirtilmedi");
-    sizes.style.cssText="color:#777;font-size:12px;margin:8px 0;";
+ const desc=document.createElement('p');
+ desc.textContent=p.description||'Ürün açıklaması bulunmuyor.';
 
-    const detail=document.createElement("button");
-    detail.textContent="ÜRÜNÜ İNCELE";
-    detail.onclick=()=>showProductDetails(p);
+ const size=document.createElement('p');
+ size.textContent=p.sizes?'Bedenler: '+p.sizes:'';
 
-    const btn=document.createElement("button");
-    btn.textContent="SEPETE EKLE";
-    btn.onclick=()=>addCart(p.name,p.price);
+ const add=document.createElement('button');
+ add.className='primary';
+ add.style.width='100%';
+ add.textContent='SEPETE EKLE';
+ add.onclick=()=>{
+  addCart(p);
+  closeProductModal();
+ };
 
-    card.append(img,title,price,sizes,detail,btn);
-    area.appendChild(card);
+ box.append(head,img,price,size,desc,add);
+ modal.classList.remove('hidden');
+}
+
+function closeProductModal(){
+ $('productModal').classList.add('hidden');
+}
+
+async function placeOrder(){
+ const name=$('customerName').value.trim();
+ const phone=$('customerPhone').value.trim();
+ const email=$('customerEmail').value.trim();
+ const address=$('customerAddress').value.trim();
+ const message=$('orderMessage');
+ const btn=$('placeOrderBtn');
+
+ if(!name||!phone||!email||!address){
+  message.textContent='Lütfen tüm alanları doldurun.';
+  return;
+ }
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+  message.textContent='Geçerli bir e-posta girin.';
+  return;
+ }
+ if(!cart.length){
+  message.textContent='Sepetiniz boş.';
+  return;
+ }
+
+ const items=cart.map(p=>({
+  id:p.id,name:p.name,price:p.price,quantity:p.qty
+ }));
+ const total=cart.reduce((s,p)=>s+p.price*p.qty,0);
+
+ btn.disabled=true;
+ btn.textContent='GÖNDERİLİYOR...';
+ message.textContent='Siparişiniz kaydediliyor...';
+
+ try{
+  const {data,error}=await db.from('orders').insert({
+   customer_name:name,
+   customer_email:email,
+   phone,
+   address,
+   items,
+   total,
+   website:''
+  }).select('id').single();
+
+  if(error)throw error;
+
+  message.textContent='Siparişiniz alındı! Sipariş numaranız: '+data.id;
+  cart=[];
+  renderCart();
+  ['customerName','customerPhone','customerEmail','customerAddress'].forEach(id=>$(id).value='');
+ }catch(e){
+  message.textContent='Sipariş kaydedilemedi: '+e.message;
+ }finally{
+  btn.disabled=false;
+  btn.textContent='SİPARİŞİ GÖNDER';
+ }
+}
+
+async function trackMyOrder(){
+ const id=$('trackOrderId').value.trim();
+ const phone=$('trackPhone').value.trim();
+ const out=$('trackResult');
+ out.classList.remove('hidden');
+
+ if(!id||!phone){
+  out.textContent='Sipariş numarası ve telefonunuzu girin.';
+  return;
+ }
+ out.textContent='Sipariş aranıyor...';
+
+ try{
+  const {data,error}=await db.rpc('track_order',{
+   p_order_id:id,p_phone:phone
   });
-
-  if(data.length===0){
-    area.textContent="Henüz ürün eklenmedi.";
+  if(error)throw error;
+  if(!data||!data.length){
+   out.textContent='Sipariş bulunamadı.';
+   return;
   }
+  const o=data[0];
+  out.textContent='Sipariş durumu: '+(o.order_status||'Alındı')+
+   (o.tracking_company?' | Kargo: '+o.tracking_company:'')+
+   (o.tracking_number?' | Takip no: '+o.tracking_number:'');
+ }catch(e){
+  out.textContent='Sorgulama yapılamadı: '+e.message;
+ }
 }
 
 async function adminLogin(){
-const email=document.getElementById("adminEmail").value;
-const password=document.getElementById("adminPassword").value;
-const message=document.getElementById("adminMessage");
-const {error}=await db.auth.signInWithPassword({email,password});
-if(error){message.textContent="Giriş hatası: "+error.message;return;}
-message.textContent="Giriş başarılı.";
-document.getElementById("adminPanel").style.display="block";
-loadOrders();
+ const message=$('adminMessage');
+ message.textContent='Giriş yapılıyor...';
+ try{
+  const {data,error}=await db.auth.signInWithPassword({
+   email:$('adminEmail').value.trim(),
+   password:$('adminPassword').value
+  });
+  if(error)throw error;
+  currentUser=data.user;
+  $('adminLoginBox').classList.add('hidden');
+  $('adminPanel').classList.remove('hidden');
+  message.textContent='';
+  await Promise.all([loadOrders(),loadAdminProducts()]);
+ }catch(e){
+  message.textContent='Giriş hatası: '+e.message;
+ }
+}
+
+async function adminLogout(){
+ const {error}=await db.auth.signOut();
+ if(error){alert(error.message);return;}
+ currentUser=null;
+ $('adminPanel').classList.add('hidden');
+ $('adminLoginBox').classList.remove('hidden');
+ $('adminMessage').textContent='Çıkış yapıldı.';
+ go('home');
 }
 
 async function addProduct(){
-const name=document.getElementById("productName").value.trim();
-const price=Number(document.getElementById("productPrice").value);
-const sizes=document.getElementById("productSize").value.trim();
-const description=document.getElementById("productDescription").value.trim();
-const files=Array.from(document.getElementById("productImages").files);
-const message=document.getElementById("adminMessage");
-
-if(!name||!price){
-message.textContent="Ürün adı ve fiyat gerekli.";
-return;
-}
-
-if(files.length===0){
-message.textContent="Lütfen ürün fotoğraflarını seç.";
-return;
-}
-
-message.textContent="Fotoğraflar yükleniyor...";
-
-const imageUrls=[];
-
-for(const file of files){
-const fileName=crypto.randomUUID()+"-"+file.name.replace(/[^a-zA-Z0-9.-]/g,"_");
-
-const {error:uploadError}=await db.storage.from("products").upload(fileName,file);
-
-if(uploadError){
-message.textContent="Fotoğraf yükleme hatası: "+uploadError.message;
-return;
-}
-
-const {data:urlData}=db.storage.from("products").getPublicUrl(fileName);
-imageUrls.push(urlData.publicUrl);
-}
-
-const {error}=await db.from("products").insert({
-name,
-price,
-sizes,
-description,
-image_url:imageUrls[0],
-images:imageUrls,
-is_active:true,
-stock:0
-});
-
-if(error){
-message.textContent="Kayıt hatası: "+error.message;
-return;
-}
-
-message.textContent="Ürün ve tüm fotoğrafları kaydedildi!";
-document.getElementById("productImages").value="";
-loadProducts();
-}
-loadProducts();
-  async function loadAdminProducts(){
-const area=document.getElementById("adminProducts");
-area.textContent="Ürünler yükleniyor...";
-
-const {data,error}=await db
-.from("products")
-.select("*")
-.order("created_at",{ascending:false});
-
-if(error){
-area.textContent="Hata: "+error.message;
-return;
-}
-
-area.innerHTML="";
-
-if(!data||data.length===0){
-area.textContent="Henüz ürün yok.";
-return;
-}
-
-data.forEach(p=>{
-const card=document.createElement("div");
-card.style.cssText="border:1px solid #ccc;padding:15px;margin:10px 0;";
-
-const title=document.createElement("h3");
-title.textContent=p.name+" - "+p.price+" TL";
-card.append(title);
-
-const images=Array.isArray(p.images)&&p.images.length
-?p.images
-:(p.image_url?[p.image_url]:[]);
-
-const photoTitle=document.createElement("p");
-photoTitle.textContent="ÜRÜN FOTOĞRAFLARI";
-card.append(photoTitle);
-
-images.forEach((url,index)=>{
-const photoBox=document.createElement("div");
-photoBox.style.cssText="display:inline-block;margin:6px;vertical-align:top;";
-
-const img=document.createElement("img");
-img.src=url;
-img.style.cssText="width:85px;height:85px;object-fit:cover;border:1px solid #ccc;";
-
-const remove=document.createElement("button");
-remove.textContent="FOTOĞRAFI SİL";
-remove.style.cssText="display:block;background:#b00020;color:white;padding:6px;margin-top:5px;";
-
-remove.onclick=async()=>{
-if(images.length===1){
-alert("Son fotoğrafı silemezsiniz. Önce başka fotoğraf ekleyin.");
-return;
-}
-
-if(!confirm("Bu fotoğrafı mağazadan ve depodan silmek istiyor musunuz?"))return;
-
-const newImages=images.filter((item,i)=>i!==index);
-
-const {error}=await db
-.from("products")
-.update({
-images:newImages,
-image_url:newImages[0]
-})
-.eq("id",p.id);
-
-if(error){
-alert("Fotoğraf silinemedi: "+error.message);
-return;
-}
-
-const marker="/storage/v1/object/public/products/";
-const markerIndex=url.indexOf(marker);
-
-if(markerIndex!==-1){
-const storagePath=decodeURIComponent(
-url.substring(markerIndex+marker.length)
-);
-
-const {error:storageError}=await db.storage
-.from("products")
-.remove([storagePath]);
-
-if(storageError){
-alert("Fotoğraf mağazadan kaldırıldı ancak depodaki dosya silinemedi: "+storageError.message);
-loadAdminProducts();
-loadProducts();
-return;
-}
-}
-
-alert("Fotoğraf mağazadan ve depodan silindi!");
-loadAdminProducts();
-loadProducts();
-};
-photoBox.append(img,remove);
-card.append(photoBox);
-});
-
-const addPhoto=document.createElement("input");
-addPhoto.type="file";
-addPhoto.accept="image/*";
-addPhoto.multiple=true;
-addPhoto.style.cssText="display:block;margin:12px 0;";
-
-const uploadButton=document.createElement("button");
-uploadButton.textContent="YENİ FOTOĞRAF EKLE";
-
-uploadButton.onclick=async()=>{
-const files=Array.from(addPhoto.files);
-
-if(files.length===0){
-alert("Önce fotoğraf seçin.");
-return;
-}
-
-uploadButton.disabled=true;
-uploadButton.textContent="Fotoğraflar yükleniyor...";
-
-const newImages=[...images];
-
-for(const file of files){
-const path="products/"+Date.now()+"-"+Math.random().toString(36).slice(2)+"-"+file.name;
-
-const {error:uploadError}=await db.storage
-.from("products")
-.upload(path,file,{contentType:file.type});
-
-if(uploadError){
-alert("Fotoğraf yükleme hatası: "+uploadError.message);
-uploadButton.disabled=false;
-uploadButton.textContent="YENİ FOTOĞRAF EKLE";
-return;
-}
-
-const {data:urlData}=db.storage
-.from("products")
-.getPublicUrl(path);
-
-newImages.push(urlData.publicUrl);
-}
-
-const {error:updateError}=await db
-.from("products")
-.update({
-images:newImages,
-image_url:newImages[0]
-})
-.eq("id",p.id);
-
-if(updateError){
-alert("Ürün güncellenemedi: "+updateError.message);
-uploadButton.disabled=false;
-uploadButton.textContent="YENİ FOTOĞRAF EKLE";
-return;
-}
-
-alert("Yeni fotoğraflar eklendi!");
-loadAdminProducts();
-loadProducts();
-};
-
-card.append(addPhoto,uploadButton);
-
-const edit=document.createElement("button");
-edit.textContent="ÜRÜNÜ DÜZENLE";
-
-edit.onclick=async()=>{
-const name=prompt("Ürün adı:",p.name);
-if(name===null)return;
-
-const price=prompt("Ürün fiyatı:",p.price);
-if(price===null)return;
-
-const sizes=prompt("Bedenler:",p.sizes||"");
-if(sizes===null)return;
-
-const description=prompt("Ürün açıklaması:",p.description||"");
-if(description===null)return;
-
-if(!name.trim()||!Number(price)||Number(price)<=0){
-alert("Ürün adı ve geçerli fiyat girin.");
-return;
-}
-
-const {error}=await db
-.from("products")
-.update({
-name:name.trim(),
-price:Number(price),
-sizes:sizes.trim(),
-description:description.trim()
-})
-.eq("id",p.id);
-
-if(error){
-alert("Güncelleme hatası: "+error.message);
-return;
-}
-
-alert("Ürün başarıyla güncellendi!");
-loadAdminProducts();
-loadProducts();
-};
-
-const del=document.createElement("button");
-del.textContent="ÜRÜNÜ SİL";
-del.style.cssText="background:#b00020;color:white;padding:12px;margin:8px;";
-
-del.onclick=async()=>{
-if(!confirm("Bu ürünü kalıcı olarak silmek istiyor musun?"))return;
-
-const {error}=await db
-.from("products")
-.delete()
-.eq("id",p.id);
-
-if(error){
-alert("Silme hatası: "+error.message);
-return;
-}
-
-alert("Ürün silindi.");
-loadAdminProducts();
-loadProducts();
-};
-
-card.append(edit,del);
-area.appendChild(card);
-});
-}
-  async function placeOrder(){
-const name=document.getElementById("customerName").value.trim();
-const phone=document.getElementById("customerPhone").value.trim();
-const email=document.getElementById("customerEmail").value.trim();
-const address=document.getElementById("customerAddress").value.trim();
-const message=document.getElementById("orderMessage");
-const website=document.getElementById("website").value.trim();
-
-if(website){
-  message.textContent="Sipariş doğrulanamadı.";
+ if(!currentUser){
+  alert('Önce yönetici girişi yapın.');
   return;
-}
-if(!name||!phone||!address||!email){
-message.textContent="Lütfen tüm bilgileri doldurun.";
-return;
-}
+ }
 
-if(cart.length===0){
-message.textContent="Sepetiniz boş.";
-return;
-}
+ const name=$('productName').value.trim();
+ const price=Number($('productPrice').value);
+ const sizes=$('productSize').value.trim();
+ const category=$('productCategory').value.trim().toLocaleUpperCase('tr-TR');
+ const description=$('productDescription').value.trim();
+ const files=Array.from($('productImages').files);
 
-const total=cart.reduce((sum,p)=>sum+Number(p.price),0);
+ if(!name||!price||price<=0||!files.length){
+  alert('Ürün adı, geçerli fiyat ve fotoğraf gerekli.');
+  return;
+ }
 
-message.textContent="Sipariş gönderiliyor...";
-
-const {error}=await db.from("orders").insert({
-customer_name:name,
-customer_email:email,
-phone:phone,
-address:address,
-items:cart,
-total:total,
-website:website
-});
-
-if(error){
-message.textContent="Sipariş hatası: "+error.message;
-return;
-}
-
-message.textContent="Siparişiniz başarıyla alındı!";
-cart=[];
-showCart();
-  }
-async function loadOrders(){
-  const area=document.getElementById("ordersList");
-  area.textContent="Siparişler yükleniyor...";
-
-  const {data,error}=await db
-    .from("orders")
-    .select("*")
-    .order("created_at",{ascending:false});
-
-  if(error){
-    area.textContent="Hata: "+error.message;
-    return;
+ try{
+  const urls=[];
+  for(const file of files){
+   const path=crypto.randomUUID()+'-'+file.name.replace(/[^a-zA-Z0-9._-]/g,'_');
+   const {error}=await db.storage.from('products').upload(path,file,{contentType:file.type});
+   if(error)throw error;
+   urls.push(db.storage.from('products').getPublicUrl(path).data.publicUrl);
   }
 
-  area.innerHTML="";
-
-  if(!data || data.length===0){
-    area.textContent="Henüz sipariş yok.";
-    return;
-  }
-
-  data.forEach(order=>{
-    const card=document.createElement("div");
-    card.style.cssText="background:#111;border:1px solid #d4af37;border-radius:12px;padding:16px;margin:15px 0;color:white;";
-
-    const title=document.createElement("h3");
-    title.textContent="SİPARİŞ NO: "+order.id;
-    title.style.color="#d4af37";
-
-    const info=document.createElement("p");
-    info.textContent=
-      "Müşteri: "+order.customer_name+
-      "\nTelefon: "+order.phone+
-      "\nAdres: "+order.address+
-      "\nToplam: "+order.total+" TL";
-    info.style.whiteSpace="pre-line";
-
-    const products=document.createElement("p");
-    products.textContent="Ürünler: "+JSON.stringify(order.items);
-
-    const statusTitle=document.createElement("p");
-    statusTitle.textContent="SİPARİŞ DURUMU";
-
-    const status=document.createElement("select");
-    ["Alındı","Hazırlanıyor","Kargoya Verildi","Teslim Edildi"].forEach(s=>{
-      const option=document.createElement("option");
-      option.value=s;
-      option.textContent=s;
-      status.appendChild(option);
-    });
-    status.value=order.order_status || "Alındı";
-    status.style.cssText="width:100%;padding:12px;margin:5px 0;";
-
-    const companyTitle=document.createElement("p");
-    companyTitle.textContent="KARGO FİRMASI";
-
-    const company=document.createElement("input");
-    company.placeholder="Kargo firması";
-    company.value=order.tracking_company || "";
-    company.style.cssText="width:100%;padding:12px;margin:5px 0;";
-
-    const numberTitle=document.createElement("p");
-    numberTitle.textContent="KARGO TAKİP NUMARASI";
-
-    const number=document.createElement("input");
-    number.placeholder="Kargo takip numarası";
-    number.value=order.tracking_number || "";
-    number.style.cssText="width:100%;padding:12px;margin:5px 0;";
-
-    const save=document.createElement("button");
-    save.textContent="SİPARİŞİ GÜNCELLE";
-    save.style.cssText="width:100%;padding:14px;background:#d4af37;color:black;font-weight:bold;margin-top:10px;";
-
-    save.onclick=async()=>{
-      const {error}=await db
-        .from("orders")
-        .update({
-          order_status:status.value,
-          tracking_company:company.value,
-          tracking_number:number.value
-        })
-        .eq("id",order.id);
-
-      if(error){
-        alert("Hata: "+error.message);
-        return;
-      }
-
-      alert("Sipariş güncellendi!");
-      loadOrders();
-    };
-const remove=document.createElement("button");
-remove.textContent="SİPARİŞİ SİL";
-remove.style.cssText="width:100%;padding:14px;background:#8b1e1e;color:white;font-weight:bold;margin-top:10px;";
-
-remove.onclick=async()=>{
-  const approved=confirm("Bu siparişi kalıcı olarak silmek istediğine emin misin? Sipariş numarası: "+order.id);
-  if(!approved)return;
-
-  const {error}=await db
-    .from("orders")
-    .delete()
-    .eq("id",order.id);
-
-  if(error){
-    alert("Silme hatası: "+error.message);
-    return;
-  }
-
-  alert("Sipariş silindi.");
-  loadOrders();
-};
-
-   card.append(title,info,products,statusTitle,status,companyTitle,company,numberTitle,number,save,remove); 
-    area.appendChild(card);
+  const {error}=await db.from('products').insert({
+   name,price,sizes,category,description,
+   image_url:urls[0],images:urls,is_active:true,stock:0
   });
-    }
-</script>
-  
-<section id="orderTracking" style="background:#111;color:white;padding:25px;margin:20px 0;border:1px solid #c9a227;border-radius:12px;">
-  <h2 style="color:#d4af37;text-align:center;">SİPARİŞ TAKİP</h2>
-  <p style="text-align:center;">Siparişinizin durumunu öğrenin.</p>
+  if(error)throw error;
 
-  <input id="trackOrderId" type="text" placeholder="Sipariş numaranız"
-    style="width:100%;padding:13px;margin:8px 0;">
+  alert('Ürün ve fotoğraf kaydedildi.');
+  ['productName','productPrice','productSize','productCategory','productDescription','productImages'].forEach(id=>$(id).value='');
+  await loadProducts();
+  await loadAdminProducts();
+ }catch(e){
+  alert('Ürün kaydedilemedi: '+e.message);
+ }
+}
 
-  <input id="trackPhone" type="tel" placeholder="Telefon numaranız"
-    style="width:100%;padding:13px;margin:8px 0;">
+async function loadAdminProducts(){
+ const area=$('adminProducts');
+ area.innerHTML='Yükleniyor...';
+ try{
+  const {data,error}=await db.from('products').select('*').order('created_at',{ascending:false});
+  if(error)throw error;
+  area.innerHTML='';
+  if(!data?.length){area.textContent='Henüz ürün yok.';return;}
 
-  <button onclick="trackMyOrder()"
-    style="width:100%;padding:14px;background:#d4af37;color:black;border:0;font-weight:bold;">
-    SİPARİŞİMİ SORGULA
+  data.forEach(p=>{
+   const card=document.createElement('div');
+   card.className='admin-card';
+   const title=document.createElement('b');
+   title.textContent=p.name+' — '+money(p.price);
+   const info=document.createElement('p');
+   info.textContent='Kategori: '+(p.category||'Belirtilmedi')+'\nDurum: '+(p.is_active?'Yayında':'Gizli');
+
+   const edit=document.createElement('button');
+   edit.className='smallbtn';
+   edit.textContent='DÜZENLE';
+   edit.onclick=async()=>{
+    const n=prompt('Ürün adı:',p.name);
+    if(n===null)return;
+    const pr=prompt('Fiyat:',p.price);
+    if(pr===null)return;
+    const sz=prompt('Bedenler:',p.sizes||'');
+    if(sz===null)return;
+    const de=prompt('Açıklama:',p.description||'');
+    if(de===null)return;
+    const {error}=await db.from('products').update({
+     name:n.trim(),price:Number(pr),sizes:sz,description:de
+    }).eq('id',p.id);
+    if(error)alert(error.message);
+    else{alert('Ürün güncellendi.');loadProducts();loadAdminProducts();}
+   };
+
+   const toggle=document.createElement('button');
+   toggle.className='smallbtn';
+   toggle.textContent=p.is_active?'MAĞAZADA GİZLE':'YAYINA AL';
+   toggle.onclick=async()=>{
+    const {error}=await db.from('products').update({is_active:!p.is_active}).eq('id',p.id);
+    if(error)alert(error.message);
+    else{loadProducts();loadAdminProducts();}
+   };
+
+   const del=document.createElement('button');
+   del.className='smallbtn danger';
+   del.textContent='SİL';
+   del.onclick=async()=>{
+    if(!confirm('Bu ürünü kalıcı olarak silmek istiyor musunuz?'))return;
+    const {error}=await db.from('products').delete().eq('id',p.id);
+    if(error)alert(error.message);
+    else{loadProducts();loadAdminProducts();}
+   };
+
+   card.append(title,info,edit,toggle,del);
+   area.append(card);
+  });
+ }catch(e){
+  area.textContent='Ürünler alınamadı: '+e.message;
+ }
+}
+
+async function loadOrders(){
+ const area=$('ordersList');
+ area.textContent='Siparişler yükleniyor...';
+ try{
+  const {data,error}=await db.from('orders').select('*').order('created_at',{ascending:false});
+  if(error)throw error;
+  area.innerHTML='';
+  if(!data?.length){area.textContent='Henüz sipariş yok.';return;}
+
+  data.forEach(o=>{
+   const card=document.createElement('div');
+   card.className='admin-card';
+   const h=document.createElement('h3');
+   h.textContent='SİPARİŞ #'+o.id;
+   const p=document.createElement('p');
+   p.textContent='Müşteri: '+o.customer_name+
+    '\nE-posta: '+(o.customer_email||'')+
+    '\nTelefon: '+o.phone+
+    '\nAdres: '+o.address+
+    '\nToplam: '+money(o.total)+
+    '\nÜrünler: '+JSON.stringify(o.items);
+
+   const status=document.createElement('select');
+   ['Alındı','Hazırlanıyor','Kargoya Verildi','Teslim Edildi','İptal Edildi'].forEach(s=>{
+    const op=document.createElement('option');
+    op.value=s;op.textContent=s;status.append(op);
+   });
+   status.value=o.order_status||'Alındı';
+
+   const company=document.createElement('input');
+   company.className='field';
+   company.placeholder='Kargo firması';
+   company.value=o.tracking_company||'';
+
+   const number=document.createElement('input');
+   number.className='field';
+   number.placeholder='Kargo takip numarası';
+   number.value=o.tracking_number||'';
+
+   const save=document.createElement('button');
+   save.className='primary';
+   save.textContent='SİPARİŞİ GÜNCELLE';
+   save.onclick=async()=>{
+    const {error}=await db.from('orders').update({
+     order_status:status.value,
+     tracking_company:company.value,
+     tracking_number:number.value
+    }).eq('id',o.id);
+    if(error)alert('Güncelleme hatası: '+error.message);
+    else alert('Sipariş güncellendi.');
+   };
+
+   const del=document.createElement('button');
+   del.className='smallbtn danger';
+   del.textContent='SİPARİŞİ SİL';
+   del.onclick=async()=>{
+    if(!confirm('Sipariş #'+o.id+' kalıcı olarak silinsin mi?'))return;
+    const {error}=await db.from('orders').delete().eq('id',o.id);
+    if(error)alert(error.message);
+    else loadOrders();
+   };
+
+   card.append(h,p,status,company,number,save,del);
+   area.append(card);
+  });
+ }catch(e){
+  area.textContent='Siparişler yüklenemedi: '+e.message;
+ }
+}
+
+document.addEventListener('DOMContentLoaded',async()=>{
+ $('searchInput').addEventListener('input',renderProducts);
+ await loadProducts();
+ renderCart();
+ const {data}=await db.auth.getSession();
+ if(data?.session?.user){
+  currentUser=data.session.user;
+  $('adminLoginBox').classList.add('hidden');
+  $('adminPanel').classList.remove('hidden');
+ }
+});
+  </script>
+  <footer class="footer">
+  © 2027 ONVA GARDER • PREMIUM STREETWEAR
+  <br>
+  <a href="mailto:mazlmm3040@gmail.com">BİZE ULAŞIN</a>
+  ·
+  <a href="#" onclick="go('info');return false">HAKKIMIZDA</a>
+</footer>
+
+<nav class="bottomnav">
+  <button class="active" data-view="home" onclick="go('home',this)">
+    <span>⌂</span>Ana Sayfa
   </button>
+  <button data-view="home" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">
+    <span>▦</span>Koleksiyon
+  </button>
+  <button data-view="favorites" onclick="go('favorites',this)">
+    <span>♡</span>Favoriler
+  </button>
+  <button data-view="cart" onclick="go('cart',this)">
+    <span>🛍</span>Sepetim
+  </button>
+  <button data-view="account" onclick="go('account',this)">
+    <span>☻</span>Siparişlerim
+  </button>
+</nav>
 
-  <p id="trackResult" style="margin-top:18px;text-align:center;"></p>
-</section>
-
-<script>
-async function trackMyOrder() {
-  const orderId = document.getElementById("trackOrderId").value.trim();
-  const phone = document.getElementById("trackPhone").value.trim();
-  const result = document.getElementById("trackResult");
-
-  if (!orderId || !phone) {
-    result.textContent = "Sipariş numarası ve telefon numaranızı girin.";
-    return;
-  }
-
-  result.textContent = "Sipariş aranıyor...";
-
-  try {
-    const { data, error } = await db.rpc("track_order", {
-      p_order_id: orderId,
-      p_phone: phone
-    });
-
-    if (error) throw error;
-
-    if (!data || data.length === 0) {
-      result.textContent = "Sipariş bulunamadı. Bilgilerinizi kontrol edin.";
-      return;
-    }
-
-    const order = data[0];
-
-    result.textContent =
-      "Sipariş durumu: " + order.order_status +
-      (order.tracking_company ? " | Kargo: " + order.tracking_company : "") +
-      (order.tracking_number ? " | Takip numarası: " + order.tracking_number : "");
-
-  } catch (error) {
-    result.textContent = "Sorgulama hatası: " + error.message;
-  }
-}
-</script>
-<section style="padding:40px 20px;background:#111;text-align:center;border-top:1px solid #b99746;">
-<h2>HAKKIMIZDA</h2>
-<p style="color:#ccc;max-width:650px;margin:20px auto;line-height:1.8;">
-ONVA GARDER, kaliteyi, zarafeti ve sokak modasını bir araya getiren premium giyim markasıdır. Tarzını özgürce ortaya çıkar.
-</p>
-
-<h2>İLETİŞİM</h2>
-<p style="color:#ccc;">Sorularınız ve destek talepleriniz için bizimle iletişime geçebilirsiniz.</p>
-<p style="color:#d4af37;">
-<a href="mailto:mazlmm3040@gmail.com" style="color:#d4af37;">
-BİZE E-POSTA GÖNDER
+<a class="whatsapp" href="https://wa.me/905312292749" target="_blank" rel="noopener">
+  WhatsApp Destek
 </a>
-</p>
 
-<h2>ALIŞVERİŞ BİLGİLERİ</h2>
-<p style="color:#ccc;">Sipariş, teslimat, iade ve gizlilik koşulları hakkında bilgi almak için bizimle iletişime geçebilirsiniz.</p>
-</section>
-<section style="padding:40px 20px;background:#0b0b0b;text-align:center;border-top:1px solid #b99746;">
-<h2>GİZLİLİK POLİTİKASI</h2>
-<p style="color:#ccc;max-width:700px;margin:20px auto;line-height:1.8;">
-ONVA GARDER, sipariş işlemleri için müşterilerinin paylaştığı ad, telefon, e-posta ve teslimat adresi bilgilerini kullanır. Bu bilgiler siparişin hazırlanması ve teslim edilmesi amacıyla işlenir. Kişisel veriler, yasal zorunluluklar dışında izinsiz paylaşılmaz.
-</p>
+<div id="productModal" class="modal-bg hidden" onclick="if(event.target===this)closeProductModal()">
+  <div class="modal" id="modalContent"></div>
+</div>
 
-<h2>TESLİMAT VE KARGO</h2>
-<p style="color:#ccc;max-width:700px;margin:20px auto;line-height:1.8;">
-Siparişler, ödeme ve sipariş onayının ardından hazırlanır. Teslimat süresi ve kargo bilgileri müşteriye sipariş sırasında veya sonrasında bildirilir.
-</p>
-
-<h2>İADE VE İPTAL KOŞULLARI</h2>
-<p style="color:#ccc;max-width:700px;margin:20px auto;line-height:1.8;">
-Tüketicilerin mesafeli satış mevzuatından doğan cayma ve iade hakları saklıdır. İade ve iptal talepleri için ONVA GARDER iletişim adresinden bize ulaşabilirsiniz. Yasal istisnalar ve ürünün niteliğine ilişkin hükümler geçerlidir.
-</p>
-
-<h2>MESAFELİ SATIŞ BİLGİLENDİRMESİ</h2>
-<p style="color:#ccc;max-width:700px;margin:20px auto;line-height:1.8;">
-Sipariş verilmeden önce ürünün adı, fiyatı, ödeme ve teslimat bilgileri müşteriye sunulmalıdır. Satış işlemlerinde yürürlükteki tüketici mevzuatı uygulanır.
-</p>
-</section>
-<a href="https://wa.me/905312292749" target="_blank" style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:15px 20px;border-radius:30px;text-decoration:none;font-weight:bold;z-index:9999;">
-WHATSAPP İLE İLETİŞİM
-</a>
-<script>
-document.addEventListener("DOMContentLoaded",function(){
-
-const arama=document.getElementById("urunArama");
-
-if(!arama)return;
-
-arama.addEventListener("input",function(){
-
-const kelime=arama.value.toLocaleLowerCase("tr-TR").trim();
-
-document.querySelectorAll(".product").forEach(function(urun){
-
-const metin=urun.textContent.toLocaleLowerCase("tr-TR");
-
-urun.style.display=metin.includes(kelime)?"":"none";
-
-});
-
-});
-
-});
-async function adminLogout(){
-
-const {error}=await db.auth.signOut();
-
-if(error){
-alert("Çıkış yapılamadı: "+error.message);
-return;
-}
-
-document.getElementById("adminPanel").style.display="none";
-document.getElementById("adminMessage").textContent="Yönetici çıkışı yapıldı.";
-document.getElementById("adminEmail").value="";
-document.getElementById("adminPassword").value="";
-
-alert("Güvenli çıkış yapıldı.");
-
-}
-</script>
 </body>
 </html>
