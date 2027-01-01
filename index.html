@@ -494,67 +494,50 @@ style="width:100%;padding:15px;border-radius:8px;border:1px solid #b99746;backgr
 
 </section>
 
-</section>
-<section style="padding:45px 15px;text-align:center;background:#111;">
-<h2 style="letter-spacing:4px;">KOLEKSİYONLARIMIZ</h2>
-<p style="color:#aaa;">Her tarza özel, zamansız parçalar.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;max-width:900px;margin:30px auto;">
-<div style="padding:30px 10px;border:1px solid #b99746;background:#191919;">
-<h3>POLO</h3><p>Premium stil</p>
-</div>
-<div style="padding:30px 10px;border:1px solid #b99746;background:#191919;">
-<h3>TİŞÖRT</h3><p>Günlük tarz</p>
-</div>
-<div style="padding:30px 10px;border:1px solid #b99746;background:#191919;">
-<h3>ŞAPKA</h3><p>Tarzını tamamla</p>
-</div>
-<div style="padding:30px 10px;border:1px solid #b99746;background:#191919;">
-<h3>ŞORT</h3><p>Rahat ve şık</p>
-</div>
-</div>
+
+<section style="padding:35px 18px;background:#f7f5ef;text-align:center;border-bottom:1px solid #e5dac5;">
+
+  <p style="color:#a98537;letter-spacing:4px;font-size:12px;font-weight:bold;">
+    ONVA GARDER
+  </p>
+
+  <h2 style="color:#24221e;letter-spacing:3px;font-size:26px;">
+    KOLEKSİYONLARIMIZ
+  </h2>
+
+  <p style="color:#77736b;font-size:14px;">
+    Tarzına uygun koleksiyonu keşfet.
+  </p>
+
+  <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:950px;margin:25px auto;">
+
+    <div onclick="document.getElementById('koleksiyon').scrollIntoView({behavior:'smooth'})" style="background:#fff;border:1px solid #e5dac5;border-radius:12px;padding:20px 5px;cursor:pointer;">
+      <div style="font-size:27px;">👕</div>
+      <h3 style="color:#24221e;font-size:14px;">POLO</h3>
+      <p style="color:#777;font-size:11px;">Premium stil</p>
+    </div>
+
+    <div onclick="document.getElementById('koleksiyon').scrollIntoView({behavior:'smooth'})" style="background:#fff;border:1px solid #e5dac5;border-radius:12px;padding:20px 5px;cursor:pointer;">
+      <div style="font-size:27px;">👔</div>
+      <h3 style="color:#24221e;font-size:14px;">TİŞÖRT</h3>
+      <p style="color:#777;font-size:11px;">Günlük tarz</p>
+    </div>
+
+    <div onclick="document.getElementById('koleksiyon').scrollIntoView({behavior:'smooth'})" style="background:#fff;border:1px solid #e5dac5;border-radius:12px;padding:20px 5px;cursor:pointer;">
+      <div style="font-size:27px;">🧢</div>
+      <h3 style="color:#24221e;font-size:14px;">ŞAPKA</h3>
+      <p style="color:#777;font-size:11px;">Tarzını tamamla</p>
+    </div>
+
+    <div onclick="document.getElementById('koleksiyon').scrollIntoView({behavior:'smooth'})" style="background:#fff;border:1px solid #e5dac5;border-radius:12px;padding:20px 5px;cursor:pointer;">
+      <div style="font-size:27px;">🩳</div>
+      <h3 style="color:#24221e;font-size:14px;">ŞORT</h3>
+      <p style="color:#777;font-size:11px;">Rahat ve şık</p>
+    </div>
+
+  </div>
 </section>
 
-<section style="padding:55px 20px;text-align:center;background:#080808;">
-<h2>ONVA GARDER FARKI</h2>
-<p style="color:#ccc;line-height:2;max-width:650px;margin:20px auto;">Detaylarda saklı kalite, güçlü tasarım ve kendine güvenen bir duruş. ONVA GARDER, tarzını özgürce yansıtman için tasarlandı.</p>
-</section>
-<nav>
-<a href="#anasayfa">ANA SAYFA</a>
-<a href="#koleksiyon">KOLEKSİYON</a>
-<a href="#sepet">SEPET</a>
-</nav>
-<section class="hero" id="anasayfa">
-<h2>TARZINI ORTAYA ÇIKAR.</h2>
-<p>Kalite, zarafet ve sokak modası.</p>
-<button onclick="document.getElementById('koleksiyon').scrollIntoView()">KOLEKSİYONU KEŞFET</button>
-</section>
-<section class="products" id="koleksiyon">
-<h2>KOLEKSİYON</h2>
-<div class="grid" id="productList">Ürünler yükleniyor...</div>
-</section>
-<section class="cart" id="sepet">
-<h2>SEPETİM</h2>
-<p>Ürün sayısı: <span id="count">0</span></p>
-<div id="cartItems">Sepetin boş.</div>
-  <h3>SİPARİŞ BİLGİLERİ</h3>
-
-<input id="customerName" placeholder="Adınız Soyadınız">
-<input
-  type="text"
-  id="website"
-  name="website"
-  autocomplete="off"
-  tabindex="-1"
-  aria-hidden="true"
-  style="position:absolute;left:-9999px;"
->
-<input id="customerPhone" type="tel" placeholder="Telefon Numaranız">
-  <input id="customerEmail" type="email" placeholder="E-posta Adresiniz" required>
-<textarea id="customerAddress" placeholder="Teslimat Adresiniz"></textarea>
-
-<button onclick="placeOrder()">SİPARİŞİ TAMAMLA</button>
-
-<p id="orderMessage"></p>
 </section>
 <section id="admin">
 <h2>YÖNETİCİ GİRİŞİ</h2>
