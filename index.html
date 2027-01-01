@@ -465,7 +465,7 @@ const SUPABASE_KEY='sb_publishable_s5BdAffa3GUDHxDYW7DBRg_2Yb23zsq';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let products=[],cart=[],favorites=[],activeCategory='TÜMÜ',currentUser=null;
-
+let previousView='home';
 const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL';
 
