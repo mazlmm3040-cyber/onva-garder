@@ -469,13 +469,21 @@ let previousView='home';
 const $=id=>document.getElementById(id);
 const money=n=>Number(n||0).toLocaleString('tr-TR',{maximumFractionDigits:2})+' TL';
 
-function showView(view){
- document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+let viewHistory=['home'];
 
+function showView(view,fromBack=false){
  const target=$(view+'View');
- if(target)target.classList.add('active');
+ if(!target)return;
 
- window.scrollTo({top:0,behavior:'smooth'});
+ const current=document.querySelector('.view.active');
+ const currentView=current?current.id.replace('View',''):'home';
+
+ if(!fromBack && currentView!==view){
+  viewHistory.push(currentView);
+ }
+
+ document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+ target.classList.add('active');
 
  if(view==='cart')renderCart();
  if(view==='favorites')renderFavorites();
@@ -484,10 +492,17 @@ function showView(view){
   $('adminPanel').classList.add('hidden');
   $('adminLogin').classList.remove('hidden');
  }
+
+ window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function go(view){
  showView(view);
+}
+
+function goBack(){
+ const previous=viewHistory.pop()||'home';
+ showView(previous,true);
 }
 
 function chooseCategory(cat){
@@ -508,17 +523,10 @@ function setCategory(cat,button){
  document.querySelectorAll('.categories button').forEach(x=>{
   x.classList.remove('active');
  });
- button.classList.add('active');
 
+ button.classList.add('active');
  $('productsSection').scrollIntoView({behavior:'smooth'});
  renderProducts();
-}
-
-function setCategory(cat){
- activeCategory=cat;
- document.querySelectorAll('.categories button').forEach(x=>x.classList.toggle('active',x.dataset.cat===cat));
- renderProducts();
- $('collection').scrollIntoView({behavior:'smooth'});
 }
 
 function productImage(p){
