@@ -1027,7 +1027,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   <button class="active" data-view="home" onclick="go('home',this)">
     <span>⌂</span>Ana Sayfa
   </button>
-  <button data-view="home" onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">
+  <button data-view="home" onclick="go('home');setTimeout(()=>document.getElementById('productsSection').scrollIntoView({behavior:'smooth'}),100)">
     <span>▦</span>Koleksiyon
   </button>
   <button data-view="favorites" onclick="go('favorites',this)">
@@ -1036,7 +1036,7 @@ document.addEventListener('DOMContentLoaded',async()=>{
   <button data-view="cart" onclick="go('cart',this)">
     <span>🛍</span>Sepetim
   </button>
-  <button data-view="account" onclick="go('account',this)">
+  <button data-view="orders" onclick="go('orders',this)">
     <span>☻</span>Siparişlerim
   </button>
 </nav>
