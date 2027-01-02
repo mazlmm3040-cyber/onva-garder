@@ -1062,6 +1062,60 @@ document.addEventListener('DOMContentLoaded',async()=>{
   $('adminPanel').classList.remove('hidden');
  }
 });
+ // ONVA GARDER - UYUMLULUK DÜZELTMELERİ
+
+// Sipariş formu
+async function submitOrder(event){
+  event.preventDefault();
+
+  const form = $('orderForm');
+  let message = $('orderMessage');
+
+  if(!message){
+    message = document.createElement('p');
+    message.id = 'orderMessage';
+    message.className = 'notice';
+    form.after(message);
+  }
+
+  const button = form.querySelector('button[type="submit"]');
+  button.id = 'placeOrderBtn';
+
+  await placeOrder();
+}
+
+// Sipariş takibi
+window.trackOrder = trackMyOrder;
+
+// Yönetici girişi
+window.adminSignIn = adminLogin;
+window.adminSignOut = adminLogout;
+
+// Ürün ekleme
+window.saveProduct = addProduct;
+
+// Alan adlarını mevcut JavaScript ile eşleştir
+document.addEventListener('DOMContentLoaded', function(){
+
+  const rename = (oldId,newId) => {
+    const element = $(oldId);
+    if(element) element.id = newId;
+  };
+
+  rename('trackingResult','trackResult');
+  rename('adminOrders','ordersList');
+
+  rename('newProductName','productName');
+  rename('newProductPrice','productPrice');
+  rename('newProductCategory','productCategory');
+  rename('newProductSizes','productSize');
+  rename('newProductDescription','productDescription');
+  rename('newProductImage','productImages');
+
+  const images = $('productImages');
+  if(images) images.multiple = true;
+
+});
   </script>
   <footer class="footer">
   © 2027 ONVA GARDER • PREMIUM STREETWEAR
