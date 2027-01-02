@@ -658,7 +658,7 @@ function toggleFavorite(p){
 }
 
 function renderFavorites(){
- const area=$('favoritesList');
+ const area=$('favoriteItems');
  if(!area)return;
  area.innerHTML='';
  const list=products.filter(p=>favorites.includes(String(p.id)));
